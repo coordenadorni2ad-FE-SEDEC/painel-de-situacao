@@ -23,13 +23,14 @@ const ABAS = {
 
 // O que cada ente pode lançar
 const TIPOS = {
-  CEMADEN: ['rio', 'chuva', 'imprensa', 'nota'],
+  CEMADEN: ['rio', 'chuva', 'vento', 'tempo', 'imprensa', 'nota'],
   CGREE: ['energia', 'imprensa', 'nota'],
   CESTAD: ['sisgeo', 'resposta', 'imprensa', 'nota'],
+  FESEDEC: ['sisgeo', 'resposta', 'imprensa', 'nota'],
   REDEC: ['boletim', 'situacao', 'imprensa', 'nota'],
-  ADMIN: ['rio', 'chuva', 'energia', 'sisgeo', 'resposta', 'boletim', 'situacao', 'imprensa', 'nota']
+  ADMIN: ['rio', 'chuva', 'vento', 'tempo', 'energia', 'sisgeo', 'resposta', 'boletim', 'situacao', 'imprensa', 'nota']
 };
-const NOMES_ENTE = { CEMADEN: 'CEMADEN-RJ', CGREE: 'CGREE', CESTAD: 'CESTAD', ADMIN: 'NI²AD' };
+const NOMES_ENTE = { CEMADEN: 'CEMADEN-RJ', CGREE: 'CGREE', CESTAD: 'CESTAD', FESEDEC: 'FE-SEDEC', ADMIN: 'NI²AD' };
 
 // Alertas e alarmes: planilha da FSCDEC (a conta dona deste script precisa ter acesso de leitura)
 const ALERTAS_ID = '1SN6hpLNlyKrSYUSu0gUlzF8OaIUeuDMA4i0Gq3bpeGY';
@@ -150,14 +151,20 @@ function setup() {
     mu.getRange(2, 1, linhas.length, 4).setValues(linhas);
   }
   const ac = ss.getSheetByName('ACESSO');
+  // códigos de órgãos criados depois da instalação (ex.: FE-SEDEC) entram sem mexer nos existentes
+  if (ac.getLastRow() >= 2) {
+    const tem = ac.getRange(2, 2, ac.getLastRow() - 1, 1).getValues().map(r => String(r[0]).toUpperCase());
+    if (tem.indexOf('FESEDEC') < 0) ac.appendRow([codigo_(), 'FESEDEC', '', 'FE-SEDEC: ocorrências SISGEO, deslocamentos e ajuda humanitária', true]);
+  }
   if (ac.getLastRow() < 2) {
     const nomesRedec = {};
     LISTA_MUNICIPIOS.trim().split('\n').forEach(l => { const p = l.split(';'); nomesRedec[p[1]] = p[2]; });
     const linhas = [
       [codigo_(), 'ADMIN', '', 'NI²AD: lança tudo, edita, conclui e reabre eventos', true],
-      [codigo_(), 'CEMADEN', '', 'CEMADEN-RJ: rio e chuva', true],
+      [codigo_(), 'CEMADEN', '', 'CEMADEN-RJ: rio, chuva, vento, temperatura e umidade', true],
       [codigo_(), 'CGREE', '', 'CGREE: energia elétrica', true],
-      [codigo_(), 'CESTAD', '', 'CESTAD: ocorrências SISGEO, deslocamentos e ajuda humanitária', true]
+      [codigo_(), 'CESTAD', '', 'CESTAD: ocorrências SISGEO, deslocamentos e ajuda humanitária', true],
+      [codigo_(), 'FESEDEC', '', 'FE-SEDEC: ocorrências SISGEO, deslocamentos e ajuda humanitária', true]
     ];
     for (let r = 1; r <= 11; r++) linhas.push([codigo_(), 'REDEC', r, 'REDEC ' + r + ' – ' + nomesRedec[r] + ': lança só nos próprios municípios', true]);
     ac.getRange(2, 1, linhas.length, 5).setValues(linhas);
