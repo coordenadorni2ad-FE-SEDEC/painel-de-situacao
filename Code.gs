@@ -177,6 +177,15 @@ function doGet(e) {
   const alvo = {};
   eventos.forEach(ev => { if (ev.status !== 'Concluído') alvo[ev.evento_id] = 1; });
   if (q.evento) String(q.evento).split(',').forEach(id => { if (id) alvo[id] = 1; });
+  // histórico: eventos que tocam o período pedido (de/ate em AAAA-MM-DD; vazio = sem limite)
+  if (q.hist) {
+    const de = q.de ? new Date(q.de + 'T00:00:00-03:00') : null;
+    const ate = q.ate ? new Date(q.ate + 'T23:59:59-03:00') : null;
+    eventos.forEach(ev => {
+      const i = ev.inicio ? new Date(ev.inicio) : null, f = ev.fim ? new Date(ev.fim) : new Date();
+      if (i && (!ate || i <= ate) && (!de || f >= de)) alvo[ev.evento_id] = 1;
+    });
+  }
   const doAlvo = x => alvo[String(x.evento_id)];
   const lanc = ler_('LANCAMENTOS').filter(l => doAlvo(l) && !sim_(l.excluido)).map(l => { l.extra = parse_(l.extra); return l; });
   return json_({

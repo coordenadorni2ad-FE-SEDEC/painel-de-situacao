@@ -54,6 +54,7 @@ main{max-width:1400px;margin:0 auto;padding:12px 16px 40px}
 .parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .part{font-size:12.5px;border-radius:999px;padding:3px 10px;background:#e8f3ec;color:var(--ok);font-weight:600}
 .part.enc{background:var(--sup2);color:var(--texto3)}
+.filtros-e{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);padding:10px 12px;margin-bottom:12px;box-shadow:var(--sombra)}.filtros-e .periodo{display:flex;gap:6px;flex-wrap:wrap}.filtros-e label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--texto2)}.filtros-e input,.filtros-e select{border:1px solid var(--borda);background:var(--sup2);border-radius:8px;padding:6px 8px;min-height:36px;font-size:14px;color:var(--texto)}
 .aviso{background:var(--acento-suave);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
 .grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .card{grid-column:span 4;background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
@@ -184,7 +185,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 /* ---------------- estado ---------------- */
 const API=new URLSearchParams(location.search).get('api')||'';
 const S=Object.assign({cfg:{url:'',token:'',autor:'',perfil:'',redec:'',ente:''},fila:[],recusados:[],mem:{},ev:'',mun:'geral'},ls.get('painelsit.v1',{}));
-S.fila||=[];S.recusados||=[];S.mem||={};
+S.fila||=[];S.recusados||=[];S.mem||={};S.f=Object.assign({per:'30',de:'',ate:'',redec:'',mun:''},S.f||{});let inicial=true;
 const salvar=()=>ls.set('painelsit.v1',S);
 const URLAPI=()=>API||S.cfg.url||FONTE_PADRAO;
 let D={eventos:[],evento_municipios:[],participacoes:[],lancamentos:[]},carregado=false,erroCarga='',extraEv='';
@@ -193,7 +194,7 @@ let D={eventos:[],evento_municipios:[],participacoes:[],lancamentos:[]},carregad
 async function buscar(){
   if(!URLAPI()||URLAPI().startsWith('__')){erroCarga='Painel ainda sem planilha configurada';desenhar();return}
   try{
-    const q=new URLSearchParams();if(S.cfg.token)q.set('t',S.cfg.token);if(extraEv)q.set('evento',extraEv);q.set('_',Date.now());
+    periodo(S.f.per,true);const q=new URLSearchParams();if(S.cfg.token)q.set('t',S.cfg.token);if(extraEv)q.set('evento',extraEv);q.set('hist','1');if(S.f.de)q.set('de',S.f.de);if(S.f.ate)q.set('ate',S.f.ate);q.set('_',Date.now());
     const r=await fetch(URLAPI()+'?'+q,{cache:'no-store'});const j=await r.json();
     if(!j.ok){if(/c[oó]digo/.test(j.erro||'')&&S.cfg.token){S.cfg.token='';S.cfg.perfil='';salvar();toast('Seu código não vale mais. Entre de novo.');return buscar()}throw new Error(j.erro)}
     D=j;carregado=true;erroCarga='';
@@ -271,8 +272,14 @@ fetch('rj-municipios.geojson').then(r=>r.json()).then(g=>{GEO=g;montarMapas()}).
 function montarMapas(){
   mapas.forEach(m=>m.remove());mapas=[];
   if(!GEO||!window.L)return;
-  document.querySelectorAll('[data-mapa]').forEach(el=>{
-    const alvo=JSON.parse(el.dataset.mapa||'[]'),foco=el.dataset.foco||'';
+  document.querySelectorAll('[data-mapa],[data-cont]').forEach(el=>{
+    const alvo=JSON.parse(el.dataset.mapa||'[]'),foco=el.dataset.foco||'',cont=el.dataset.cont?JSON.parse(el.dataset.cont):null;
+    if(cont){const m=L.map(el,{attributionControl:false,scrollWheelZoom:false});mapas.push(m);
+      const cor=n=>!n?'#f1f2f4':n===1?'#fbc4a0':n===2?'#f7965e':n<5?'#e8590c':'#b8420a';
+      const lay=L.geoJSON(GEO,{style:f=>{const n=f.properties.name,c=cont[n]||0,sel=S.f.mun===n;return{color:sel?'#0f1b2d':c?'#b8420a':'#a9b0bb',weight:sel?3:c?1.2:.6,fillColor:cor(c),fillOpacity:.8}},
+        onEachFeature:(f,l)=>{const n=f.properties.name,c=cont[n]||0;l.bindTooltip(`<b>${esc(n)}</b><br>${c?c+' evento(s) no período':'sem eventos no período'}`,{sticky:true});l.on('click',()=>{S.f.mun=S.f.mun===n?'':n;if(S.f.mun&&S.f.redec&&MUN_REDEC[n]!=S.f.redec)S.f.redec='';salvar();desenhar()})}}).addTo(m);
+      let b=null;if(S.f.redec)lay.eachLayer(l=>{if(MUN_REDEC[l.feature.properties.name]==S.f.redec)b=b?b.extend(l.getBounds()):l.getBounds()});
+      m.fitBounds(b||lay.getBounds(),{padding:[10,10]});return}
     const m=L.map(el,{zoomControl:!foco,attributionControl:false,scrollWheelZoom:false,dragging:!foco||!L.Browser.mobile});mapas.push(m);
     const lay=L.geoJSON(GEO,{style:f=>{const n=f.properties.name,on=alvo.includes(n),f1=n===foco;return{color:on?'#b8420a':'#a9b0bb',weight:f1?2.5:on?1.5:.6,fillColor:f1?'#e8590c':on?'#f7965e':'#f1f2f4',fillOpacity:f1?.75:on?.6:.6}},
       onEachFeature:(f,l)=>{l.bindTooltip(f.properties.name,{sticky:true});if(!foco&&alvo.includes(f.properties.name))l.on('click',()=>{S.mun=f.properties.name;salvar();desenhar()})}}).addTo(m);
@@ -292,13 +299,15 @@ function estado(){
 function desenhar(){
   estado();
   const ab=abertos();
-  if(!S.ev||!D.eventos.find(e=>e.evento_id===S.ev))S.ev=ab[0]?ab[0].evento_id:'';
-  const ev=eventoAtual();
+  if(S.ev!=='estado'&&(!S.ev||!D.eventos.find(e=>e.evento_id===S.ev)))S.ev=inicial&&ab[0]?ab[0].evento_id:'estado';
+  if(carregado)inicial=false;
+  const ev=S.ev==='estado'?null:eventoAtual();
   $('sub').textContent=ev?ev.nome:'Defesa Civil RJ · acompanhamento de eventos';
-  let h=`<div class="barra">${ab.map(e=>`<button class="chip" data-ev="${esc(e.evento_id)}" aria-pressed="${e.evento_id===S.ev}">${esc(e.nome)} <small>${munsDo(e.evento_id).length} mun.</small></button>`).join('')}
+  let h=`<div class="barra"><button class="chip" data-ev="estado" aria-pressed="${S.ev==='estado'}">🗺️ Visão estadual</button>${ab.map(e=>`<button class="chip" data-ev="${esc(e.evento_id)}" aria-pressed="${e.evento_id===S.ev}">${esc(e.nome)} <small>${munsDo(e.evento_id).length} mun.</small></button>`).join('')}
     ${ev&&ev.status==='Concluído'?`<button class="chip" aria-pressed="true">📁 ${esc(ev.nome)}</button>`:''}
     ${S.cfg.perfil?'<button class="chip" data-a="abrir">＋ Abrir evento</button>':''}
     <button class="chip" data-a="encerrados">📁 Encerrados (${concluidos().length})</button></div>`;
+  if(S.ev==='estado'){h+=visaoEstadual();$('main').innerHTML=h;montarMapas();return}
   if(!ev){
     h+=`<div class="vazio-ev"><h2>Nenhum evento aberto agora</h2><p>${S.cfg.perfil?'Quando começar um evento, toque em <b>＋ Abrir evento</b> e escolha os municípios.':'Os eventos aparecem aqui assim que um dos órgãos abrir. Para lançar dados, toque em <b>Entrar</b> com o código do seu órgão.'}</p>${S.cfg.perfil?'<button class="bt pri" data-a="abrir">＋ Abrir evento</button>':''}</div>`;
     $('main').innerHTML=h;montarMapas();return;
@@ -309,6 +318,46 @@ function desenhar(){
   h+=`<div class="abas" role="tablist"><button class="aba" role="tab" data-mun="geral" aria-selected="${S.mun==='geral'}">Visão geral</button>${ms.map(m=>{const r=resumoMun(L,m.municipio);return`<button class="aba${m.status==='Encerrado'?' enc':''}" role="tab" data-mun="${esc(m.municipio)}" aria-selected="${S.mun===m.municipio}">${r.alerta?'<span class="ponto" title="Rio acima da cota de alerta"></span>':''}${esc(m.municipio)}</button>`}).join('')}</div>`;
   h+=S.mun==='geral'?visaoGeral(ev,ms,L):visaoMun(ev,ms.find(m=>m.municipio===S.mun),L);
   $('main').innerHTML=h;montarMapas();
+}
+/* ---------- visão estadual: histórico com filtros ---------- */
+function periodo(p,silencioso){const hoje=new Date(),d=new Date(),iso=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+  if(p==='custom')return;S.f.per=p;
+  if(p==='0'){S.f.de=S.f.ate=''}else if(p==='ano'){S.f.de=hoje.getFullYear()+'-01-01';S.f.ate=iso(hoje)}else{d.setDate(d.getDate()-(+p-1));S.f.de=iso(d);S.f.ate=iso(hoje)}
+  if(!silencioso)salvar()}
+function eventosFiltrados(){
+  const de=S.f.de?new Date(S.f.de+'T00:00:00'):null,ate=S.f.ate?new Date(S.f.ate+'T23:59:59'):null;
+  return D.eventos.filter(ev=>{const i=dt(ev.inicio),f=dt(ev.fim)||new Date();if(!i)return false;if(de&&f<de)return false;if(ate&&i>ate)return false;
+    const ms=munsDo(ev.evento_id).map(m=>m.municipio);if(!ms.length)return true;
+    if(S.f.redec&&!ms.some(m=>MUN_REDEC[m]==S.f.redec))return false;if(S.f.mun&&!ms.includes(S.f.mun))return false;return true})
+    .sort((a,b)=>dt(b.inicio)-dt(a.inicio));
+}
+function visaoEstadual(){
+  const evs=eventosFiltrados(),pares=[];
+  evs.forEach(ev=>{const L=lancs(ev.evento_id);munsDo(ev.evento_id).forEach(m=>{if(S.f.redec&&MUN_REDEC[m.municipio]!=S.f.redec)return;if(S.f.mun&&m.municipio!==S.f.mun)return;pares.push({ev,m:m.municipio,r:resumoMun(L,m.municipio)})})});
+  const porMun={};pares.forEach(p=>{const x=porMun[p.m]||(porMun[p.m]={eventos:new Set(),sis:0,desal:0,pico:0,ult:null,alerta:false});x.eventos.add(p.ev.evento_id);
+    if(p.r.sis)x.sis+=+p.r.sis.valor||0;if(p.r.bol){const e=p.r.bol.extra||{};x.desal+=(+e.desalojados||0)+(+e.desabrigados||0)}
+    p.r.energia.forEach(l=>{x.pico=Math.max(x.pico,+l.valor||0)});const u=p.r.l.length?p.r.l[p.r.l.length-1]._t:dt(p.ev.inicio);if(!x.ult||u>x.ult)x.ult=u;if(p.r.alerta&&p.ev.status!=='Concluído')x.alerta=true});
+  const mus=Object.keys(porMun),soma=k=>mus.reduce((s,m)=>s+porMun[m][k],0);
+  const cont={};mus.forEach(m=>cont[m]=porMun[m].eventos.size);
+  const abertosN=evs.filter(e=>e.status!=='Concluído').length;
+  const munOpts=(S.f.redec?REDECS[S.f.redec][1]:TODOS).slice().sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  let h=`<section class="filtros-e">
+    <div class="periodo">${[['1','Hoje'],['7','7 dias'],['30','30 dias'],['ano','Ano'],['0','Tudo']].map(([v,t])=>`<button class="chip" data-per="${v}" aria-pressed="${S.f.per===v}">${t}</button>`).join('')}</div>
+    <label>De<input type="date" id="f-de" value="${esc(S.f.de)}"></label><label>Até<input type="date" id="f-ate" value="${esc(S.f.ate)}"></label>
+    <label>REDEC<select id="f-redec"><option value="">Todas</option>${Object.keys(REDECS).map(r=>`<option value="${r}" ${S.f.redec==r?'selected':''}>${r} – ${esc(REDECS[r][0])}</option>`).join('')}</select></label>
+    <label>Município<select id="f-mun"><option value="">Todos</option>${munOpts.map(m=>`<option ${S.f.mun===m?'selected':''}>${esc(m)}</option>`).join('')}</select></label>
+    <button class="bt peq" data-a="limpar-f">Limpar filtros</button></section>`;
+  h+=`<div class="kpis">
+    <div class="kpi"><span>Eventos</span><b>${evs.length}</b><small>${abertosN} aberto(s) agora</small></div>
+    <div class="kpi"><span>Municípios afetados</span><b>${mus.length}</b><small>de 92 no estado</small></div>
+    <div class="kpi"><span>População</span><b>${fmt(mus.reduce((s,m)=>s+(POP[m]||0),0))}</b><small>dos municípios afetados</small></div>
+    <div class="kpi"><span>Sem energia (pico)</span><b>${fmt(soma('pico'))}</b><small>maior valor de cada município</small></div>
+    <div class="kpi"><span>Ocorrências SISGEO</span><b>${fmt(soma('sis'))}</b><small>último total de cada evento</small></div>
+    <div class="kpi"><span>Desalojados + desabrigados</span><b>${fmt(soma('desal'))}</b><small>último boletim de cada evento</small></div></div>`;
+  h+=`<div class="grade"><section class="card l6"><h2>Mapa do período <span class="fonte">cor = nº de eventos</span></h2><div class="mapa" style="height:420px" data-cont='${esc(JSON.stringify(cont))}'></div><div class="dica">Toque num município para filtrar; toque de novo para tirar o filtro.</div></section>
+    <section class="card l6"><h2>Eventos do período</h2>${evs.length?`<div class="tabela"><table><thead><tr><th>Evento</th><th>Período</th><th>Municípios</th></tr></thead><tbody>${evs.map(e=>{const ms=munsDo(e.evento_id).map(m=>m.municipio);return`<tr class="clic" data-ev="${esc(e.evento_id)}"><td>${e.status!=='Concluído'?'<span class="st Solicitado">ao vivo</span> ':''}<b>${esc(e.nome)}</b><div class="q dica" style="margin:0">${esc(D.participacoes.filter(p=>p.evento_id===e.evento_id).map(p=>p.ente).join(' · '))}</div></td><td style="white-space:nowrap">${esc(dmhm(dt(e.inicio)))}<br>${e.status==='Concluído'?esc(dmhm(dt(e.fim))):'em andamento'}</td><td>${esc(ms.slice(0,6).join(', '))}${ms.length>6?' e mais '+(ms.length-6):''}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum evento no período e filtros escolhidos.')}</section>
+    <section class="card l12"><h2>Municípios atingidos no período</h2>${mus.length?`<div class="tabela"><table><thead><tr><th>Município</th><th>REDEC</th><th>População</th><th>Eventos</th><th>SISGEO</th><th>Desal. + desab.</th><th>Pico sem energia</th><th>Última informação</th></tr></thead><tbody>${mus.sort((a,b)=>porMun[b].eventos.size-porMun[a].eventos.size||porMun[b].sis-porMun[a].sis).map(m=>{const x=porMun[m];return`<tr class="clic" data-fmun="${esc(m)}"><td>${x.alerta?'<span class="ponto" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--critico)" title="Rio acima da cota de alerta"></span> ':''}<b>${esc(m)}</b></td><td>${esc(MUN_REDEC[m])}</td><td>${fmt(POP[m])}</td><td>${x.eventos.size}</td><td>${fmt(x.sis)}</td><td>${fmt(x.desal)}</td><td>${fmt(x.pico)}</td><td>${esc(dmhm(x.ult))}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum município atingido no período.')}</section></div>`;
+  return h;
 }
 function cabEvento(ev,L){
   const parts=D.participacoes.filter(p=>p.evento_id===ev.evento_id);
@@ -574,10 +623,13 @@ function relatorio(){
 async function acao(nome,dados,msg){try{await post(nome,dados);toast(msg);await buscar()}catch(e){toast('Não foi: '+e.message)}}
 function armar(b,txt){if(b.dataset.armado)return true;b.dataset.armado=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.isConnected){delete b.dataset.armado;b.textContent=o}},3500);return false}
 document.addEventListener('click',async e=>{
+  const pe=e.target.closest('[data-per]');if(pe){periodo(pe.dataset.per);desenhar();buscar();return}
+  const fm=e.target.closest('[data-fmun]');if(fm){S.f.mun=fm.dataset.fmun;salvar();desenhar();scrollTo({top:0,behavior:'smooth'});return}
   const ev=e.target.closest('[data-ev]');if(ev){S.ev=ev.dataset.ev;S.mun='geral';extraEv='';salvar();desenhar();return}
   const mu=e.target.closest('[data-mun]');if(mu&&!e.target.closest('[data-a]')){S.mun=mu.dataset.mun;salvar();desenhar();scrollTo({top:0,behavior:'smooth'});return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,E=eventoAtual();
   if(a==='fechar')fecha();
+  else if(a==='limpar-f'){S.f={per:'30',de:'',ate:'',redec:'',mun:''};periodo('30');desenhar();buscar()}
   else if(a==='abrir')fAbrir();
   else if(a==='encerrados')fEncerrados();
   else if(a==='ver-ev'){extraEv=b.dataset.id;S.ev=b.dataset.id;S.mun='geral';fecha();await buscar()}
@@ -599,7 +651,11 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   else if(f.id==='f-abrir')abrir(f);
   else if(f.id==='f-lanc')lancar(f);
 });
-document.addEventListener('change',e=>{if(e.target.id==='lt-ev'){LT.ev=e.target.value;LT.mun='';fLancar(LT.tipo)}else if(e.target.id==='lt-mun'){LT.mun=e.target.value;if(LT.tipo==='rio'||LT.tipo==='chuva')fLancar(LT.tipo)}});
+document.addEventListener('change',e=>{const id=e.target.id;
+  if(id==='f-de'||id==='f-ate'){S.f[id==='f-de'?'de':'ate']=e.target.value;S.f.per='custom';salvar();desenhar();buscar();return}
+  if(id==='f-redec'){S.f.redec=e.target.value;if(S.f.mun&&S.f.redec&&MUN_REDEC[S.f.mun]!=S.f.redec)S.f.mun='';salvar();desenhar();return}
+  if(id==='f-mun'){S.f.mun=e.target.value;salvar();desenhar();return}
+  if(e.target.id==='lt-ev'){LT.ev=e.target.value;LT.mun='';fLancar(LT.tipo)}else if(e.target.id==='lt-mun'){LT.mun=e.target.value;if(LT.tipo==='rio'||LT.tipo==='chuva')fLancar(LT.tipo)}});
 $('b-acesso').onclick=fAcesso;
 $('b-lancar').onclick=()=>fLancar();
 if(new URLSearchParams(location.hash.slice(1)).get('cod')){const c=new URLSearchParams(location.hash.slice(1)).get('cod');history.replaceState(null,'',location.pathname+location.search);fAcesso();setTimeout(()=>{const i=document.querySelector('#f-acesso [name=token]');if(i)i.value=c},50)}
