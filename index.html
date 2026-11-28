@@ -166,7 +166,7 @@ svg.graf{width:100%;height:auto;display:block}
 const REDECS={"1":["Capital",["Rio de Janeiro"]],"2":["Baixada Fluminense",["Belford Roxo","Duque de Caxias","Guapimirim","Magé","Mesquita","Nilópolis","Nova Iguaçu","São João de Meriti"]],"3":["Metropolitana",["Cachoeiras de Macacu","Itaboraí","Maricá","Niterói","São Gonçalo","Tanguá"]],"4":["Costa Verde",["Angra dos Reis","Mangaratiba","Paraty"]],"5":["Sul I",["Barra do Piraí","Barra Mansa","Comendador Levy Gasparian","Itatiaia","Paraíba do Sul","Paty do Alferes","Pinheiral","Porto Real","Quatis","Resende","Rio das Flores","Três Rios","Valença","Vassouras","Volta Redonda"]],"6":["Sul II",["Engenheiro Paulo de Frontin","Itaguaí","Japeri","Mendes","Miguel Pereira","Paracambi","Piraí","Queimados","Rio Claro","Seropédica"]],"7":["Serrana I",["Areal","Carmo","Petrópolis","São José do Vale do Rio Preto","Sapucaia","Sumidouro","Teresópolis"]],"8":["Serrana II",["Bom Jardim","Cantagalo","Cordeiro","Duas Barras","Macuco","Nova Friburgo","Santa Maria Madalena","São Sebastião do Alto","Trajano de Moraes"]],"9":["Baixada Litorânea",["Araruama","Armação dos Búzios","Arraial do Cabo","Cabo Frio","Casimiro de Abreu","Iguaba Grande","Macaé","Rio Bonito","Rio das Ostras","São Pedro da Aldeia","Saquarema","Silva Jardim"]],"10":["Norte",["Campos dos Goytacazes","Carapebus","Conceição de Macabu","Quissamã","São Francisco de Itabapoana","São João da Barra"]],"11":["Noroeste",["Aperibé","Bom Jesus do Itabapoana","Cambuci","Cardoso Moreira","Italva","Itaocara","Itaperuna","Laje do Muriaé","Miracema","Natividade","Porciúncula","Santo Antônio de Pádua","São Fidélis","São José de Ubá","Varre-Sai"]]};
 const POP={"Rio de Janeiro":6211423,"Belford Roxo":483087,"Duque de Caxias":808152,"Guapimirim":51696,"Magé":228127,"Mesquita":167128,"Nilópolis":146774,"Nova Iguaçu":785882,"São João de Meriti":440962,"Cachoeiras de Macacu":56943,"Itaboraí":224267,"Maricá":197300,"Niterói":481758,"São Gonçalo":896744,"Tanguá":31086,"Angra dos Reis":167418,"Mangaratiba":41220,"Paraty":44872,"Barra do Piraí":92883,"Barra Mansa":169899,"Comendador Levy Gasparian":8741,"Itatiaia":30908,"Paraíba do Sul":42063,"Paty do Alferes":29619,"Pinheiral":24298,"Porto Real":20373,"Quatis":13682,"Resende":129612,"Rio das Flores":8954,"Três Rios":78346,"Valença":67753,"Vassouras":33976,"Volta Redonda":261584,"Engenheiro Paulo de Frontin":12242,"Itaguaí":116841,"Japeri":96289,"Mendes":17502,"Miguel Pereira":26578,"Paracambi":41375,"Piraí":27474,"Queimados":140523,"Rio Claro":17401,"Seropédica":80596,"Areal":11828,"Carmo":17198,"Petrópolis":278881,"São José do Vale do Rio Preto":22080,"Sapucaia":17729,"Sumidouro":15206,"Teresópolis":165123,"Bom Jardim":28102,"Cantagalo":19390,"Cordeiro":20783,"Duas Barras":10980,"Macuco":5415,"Nova Friburgo":189937,"Santa Maria Madalena":10232,"São Sebastião do Alto":7750,"Trajano de Moraes":10302,"Araruama":129669,"Armação dos Búzios":40006,"Arraial do Cabo":30986,"Cabo Frio":221987,"Casimiro de Abreu":46110,"Iguaba Grande":27920,"Macaé":246391,"Rio Bonito":56276,"Rio das Ostras":156491,"São Pedro da Aldeia":104029,"Saquarema":89559,"Silva Jardim":21352,"Campos dos Goytacazes":483551,"Carapebus":13847,"Conceição de Macabu":21104,"Quissamã":22393,"São Francisco de Itabapoana":45059,"São João da Barra":36573,"Aperibé":11034,"Bom Jesus do Itabapoana":35173,"Cambuci":14616,"Cardoso Moreira":12958,"Italva":14073,"Itaocara":22919,"Itaperuna":101041,"Laje do Muriaé":7336,"Miracema":26881,"Natividade":15074,"Porciúncula":17288,"Santo Antônio de Pádua":41325,"São Fidélis":38939,"São José de Ubá":7070,"Varre-Sai":10207};
 const FONTE_PADRAO='https://script.google.com/macros/s/AKfycbzoZ6nX5a5YNxdJ1X1XfqdnigZlpapyWMx0E-9pRXhaaxm0LCoSS9VHrl4BwfRszBdz/exec';
-const TIPOS_DE={CEMADEN:['rio','chuva','vento','tempo','imprensa','nota'],FESEDEC:['sisgeo','resposta','imprensa','nota'],CGREE:['energia','imprensa','nota'],CESTAD:['sisgeo','resposta','imprensa','nota'],REDEC:['boletim','situacao','imprensa','nota'],ADMIN:['rio','chuva','vento','tempo','energia','sisgeo','resposta','boletim','situacao','imprensa','nota']};
+const TIPOS_DE={CEMADEN:['rio','chuva','vento','tempo','imprensa','nota'],CGREE:['energia','imprensa','nota'],CESTAD:['sisgeo','resposta','imprensa','nota'],REDEC:['boletim','situacao','imprensa','nota'],ADMIN:['rio','chuva','vento','tempo','energia','sisgeo','resposta','boletim','situacao','imprensa','nota']};
 const ROT={rio:'🌊 Rio',chuva:'🌧️ Chuva',vento:'💨 Rajada de vento',tempo:'🌡️ Temperatura e umidade',energia:'⚡ Energia',sisgeo:'📋 Ocorrências SISGEO',resposta:'🚚 Resposta',boletim:'📄 Boletim da REDEC',situacao:'📝 Situação',imprensa:'📰 Imprensa e redes sociais',nota:'💬 Nota'};
 const ENTE_DE={CEMADEN:'CEMADEN-RJ',CGREE:'CGREE',CESTAD:'CESTAD',FESEDEC:'FE-SEDEC',ADMIN:'NI²AD'};
 const TIPOS_SISGEO=['Alagamento','Inundação','Enxurrada','Deslizamento','Queda de árvore','Desabamento ou destelhamento','Vias interditadas','Imóveis danificados ou interditados','Outros'];
@@ -252,7 +252,9 @@ function resumoMun(L,m){
   let alerta=false;Object.values(rios).forEach(s=>{const u=s[s.length-1],ex=u.extra||{};if(ex.cota_alerta!==undefined&&ex.cota_alerta!==''&&+u.valor>=+ex.cota_alerta)alerta=true});
   return{l,rios,chuva,vento,tempo,energia,sis,bol,sit,resp:l.filter(x=>x.tipo==='resposta'),imp:l.filter(x=>x.tipo==='imprensa'),alerta};
 }
-const pode=tipo=>(TIPOS_DE[S.cfg.perfil]||[]).includes(tipo);
+const ADM=()=>S.cfg.perfil==='ADMIN'||S.cfg.perfil==='FESEDEC';
+const tiposMeus=()=>TIPOS_DE[ADM()?'ADMIN':S.cfg.perfil]||[];
+const pode=tipo=>tiposMeus().includes(tipo);
 const podeMun=m=>S.cfg.perfil&&(S.cfg.perfil!=='REDEC'||MUN_REDEC[m]==S.cfg.redec);
 
 /* ---------------- gráficos (SVG simples) ---------------- */
@@ -649,8 +651,8 @@ function cabEvento(ev,L){
     ${ev.descricao?`<div class="sub" style="margin-top:6px">${esc(ev.descricao)}</div>`:''}</div>
     <div class="acoes" style="margin:0">
       <button class="bt" data-a="relatorio">🖨️ Relatório (PDF)</button>
-      ${!conc&&S.cfg.ente&&S.cfg.perfil!=='ADMIN'?(meu&&meu.status==='Encerrado'?'<button class="bt" data-a="part-ativa">↺ Retomar participação</button>':'<button class="bt" data-a="part-enc">Encerrar participação do '+esc(S.cfg.ente)+'</button>'):''}
-      ${S.cfg.perfil==='ADMIN'?(conc?'<button class="bt" data-a="reabrir-ev">↺ Reabrir evento</button>':'<button class="bt pri" data-a="concluir-ev">✓ Concluir evento</button>'):''}
+      ${!conc&&S.cfg.ente&&!ADM()?(meu&&meu.status==='Encerrado'?'<button class="bt" data-a="part-ativa">↺ Retomar participação</button>':'<button class="bt" data-a="part-enc">Encerrar participação do '+esc(S.cfg.ente)+'</button>'):''}
+      ${ADM()?(conc?'<button class="bt" data-a="reabrir-ev">↺ Reabrir evento</button>':'<button class="bt pri" data-a="concluir-ev">✓ Concluir evento</button>'):''}
     </div></section>${conc?'<p class="aviso">Evento concluído. Os dados ficam só para consulta e relatório.</p>':''}`;
 }
 function visaoGeral(ev,ms,L){
@@ -692,7 +694,7 @@ function visaoMun(ev,m,L){
     <div class="grande">${fmt(POP[nm])} <small>habitantes (IBGE 2022)</small></div>
     <div class="mapa peq" data-mapa='${esc(JSON.stringify([nm]))}' data-foco="${esc(nm)}"></div>
     <div class="sub">${m.status==='Encerrado'?'Município encerrado neste evento.':'Município ativo no evento.'}</div>
-    ${ev.status!=='Concluído'&&(S.cfg.perfil==='ADMIN'||(S.cfg.perfil==='REDEC'&&podeMun(nm)))?`<div><button class="bt peq" data-a="${m.status==='Encerrado'?'mun-ativo':'mun-enc'}">${m.status==='Encerrado'?'↺ Reativar município':'Encerrar município'}</button></div>`:''}</section>`;
+    ${ev.status!=='Concluído'&&(ADM()||(S.cfg.perfil==='REDEC'&&podeMun(nm)))?`<div><button class="bt peq" data-a="${m.status==='Encerrado'?'mun-ativo':'mun-enc'}">${m.status==='Encerrado'?'↺ Reativar município':'Encerrar município'}</button></div>`:''}</section>`;
   // rio
   const rios=Object.entries(r.rios);
   h+=`<section class="card l8"><h2>🌊 Rio ${fonteDe(rios.length?rios[0][1]:null,'CEMADEN-RJ')}</h2>${rios.length?rios.map(([n,s])=>{const u=s[s.length-1],ex=u.extra||{},t=tendencia(s,.02);
@@ -747,7 +749,7 @@ function textoLanc(l){const e=l.extra||{};
   }}
 function linhaTempo(L,comMun){
   if(!L.length)return cardVazio('Nada lançado ainda.');
-  return`<ul class="tl">${L.map(l=>`<li class="${l.pend?'pend':''}"><span class="h">${esc(hm(l._t))}</span><span>${comMun?'<b>'+esc(l.municipio)+'</b> · ':''}${textoLanc(l)}<div class="e">${esc(l.ente||'')}${l.autor?' · '+esc(l.autor):''} · ${esc(dm(l._t))}${l.pend?' · ⏳ na fila':''}</div></span>${!l.pend&&(S.cfg.perfil==='ADMIN'||(S.cfg.ente&&l.ente===S.cfg.ente))&&eventoAtual()&&eventoAtual().status!=='Concluído'?`<button class="x" data-a="excluir" data-id="${esc(l.lanc_id)}" title="Excluir este lançamento" aria-label="Excluir">✕</button>`:'<span></span>'}</li>`).join('')}</ul>`;
+  return`<ul class="tl">${L.map(l=>`<li class="${l.pend?'pend':''}"><span class="h">${esc(hm(l._t))}</span><span>${comMun?'<b>'+esc(l.municipio)+'</b> · ':''}${textoLanc(l)}<div class="e">${esc(l.ente||'')}${l.autor?' · '+esc(l.autor):''} · ${esc(dm(l._t))}${l.pend?' · ⏳ na fila':''}</div></span>${!l.pend&&(ADM()||(S.cfg.ente&&l.ente===S.cfg.ente))&&eventoAtual()&&eventoAtual().status!=='Concluído'?`<button class="x" data-a="excluir" data-id="${esc(l.lanc_id)}" title="Excluir este lançamento" aria-label="Excluir">✕</button>`:'<span></span>'}</li>`).join('')}</ul>`;
 }
 
 /* ---------------- folhas ---------------- */
@@ -807,7 +809,7 @@ function fEncerrados(){
 /* ---------- lançar: o "Boletim de Campo" de cada órgão ---------- */
 let LT={tipo:'',ev:'',mun:''};
 function fLancar(tipo){
-  const tipos=TIPOS_DE[S.cfg.perfil]||[];
+  const tipos=tiposMeus();
   const evs=abertos();
   if(!evs.length){toast('Nenhum evento aberto. Abra um evento primeiro.');return fAbrir()}
   LT.ev=evs.find(e=>e.evento_id===LT.ev)?LT.ev:(evs.find(e=>e.evento_id===S.ev)?S.ev:evs[0].evento_id);
@@ -858,7 +860,7 @@ const pegar=(o,c)=>c.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const pôr=(o,c,v)=>{const p=c.split('.');let x=o;p.slice(0,-1).forEach(k=>{x=x[k]||(x[k]={})});x[p[p.length-1]]=v};
 function camposDe(it){if(it.tipo==='sisgeo')return TIPOS_SISGEO.map(t=>['extra.por_tipo.'+t,t,'num']);return CAMPOS_CONF[it.tipo]||[]}
 function desenharConf(){
-  const el=$('conf');if(!el)return;const tipos=TIPOS_DE[S.cfg.perfil]||[];
+  const el=$('conf');if(!el)return;const tipos=tiposMeus();
   if(!LT.itens.length){el.innerHTML='<p class="erro">Não encontrei dados no texto. Confira se a IA usou o bloco #DADOS com o prompt do seu órgão.</p>';return}
   el.innerHTML=`<h3 style="margin:12px 0 4px;font-size:15px">Conferir antes de lançar (${LT.itens.length})</h3><div class="conf">${LT.itens.map((it,i)=>{const ok=tipos.includes(it.tipo),incl=it.incluir!==false&&ok;
     return`<div class="item${incl?'':' off'}"><h3>${ROT[it.tipo]||it.tipo}<label><input type="checkbox" data-ci="${i}" data-ck="incluir" ${incl?'checked':''} ${ok?'':'disabled'}> ${ok?'lançar':'seu órgão não lança este tipo'}</label></h3>
@@ -876,7 +878,7 @@ function editarConf(e){const i=e.target.dataset.ci,c=e.target.dataset.ck;if(i===
   const num=camposDe(it).find(x=>x[0]===c);if(num&&num[2]==='num')v=v===''?'':numDec(v);
   pôr(it,c,v);if(c==='municipio'&&e.type==='change')desenharConf();}
 function enviarConf(){
-  const tipos=TIPOS_DE[S.cfg.perfil]||[],ev=$('lt-ev').value,sel=LT.itens.filter(it=>it.incluir!==false&&tipos.includes(it.tipo));
+  const tipos=tiposMeus(),ev=$('lt-ev').value,sel=LT.itens.filter(it=>it.incluir!==false&&tipos.includes(it.tipo));
   if(!sel.length){$('conf-erro').textContent='Nada marcado para lançar.';return}
   const sem=sel.find(it=>!it.municipio);if(sem){$('conf-erro').textContent='Escolha o município de todos os itens.';return}
   const fora=sel.find(it=>!podeMun(it.municipio));if(fora){$('conf-erro').textContent=fora.municipio+' não é da sua REDEC.';return}
@@ -1001,7 +1003,7 @@ document.addEventListener('click',async e=>{
   else if(a==='relatorio')relatorio();
   else if(a==='lt-tipo'){if($('lt-mun'))LT.mun=$('lt-mun').value;if($('lt-colar'))LT.bruto=$('lt-colar').value;LT.ev=$('lt-ev').value;fLancar(b.dataset.t)}
   else if(a==='lt-prompt')copiar((PROMPTS[S.cfg.perfil]||PROMPTS.CESTAD)+LINK_PROMPT,'Prompt copiado. Cole na sua IA como primeira mensagem.');
-  else if(a==='lt-ler-tudo'){LT.bruto=$('lt-colar').value;LT.itens=lerColado(LT.bruto).map(it=>Object.assign({incluir:(TIPOS_DE[S.cfg.perfil]||[]).includes(it.tipo)},it));desenharConf();const c=$('conf');if(c)c.scrollIntoView({behavior:'smooth'})}
+  else if(a==='lt-ler-tudo'){LT.bruto=$('lt-colar').value;LT.itens=lerColado(LT.bruto).map(it=>Object.assign({incluir:(tiposMeus()).includes(it.tipo)},it));desenharConf();const c=$('conf');if(c)c.scrollIntoView({behavior:'smooth'})}
   else if(a==='lt-limpar'){LT.itens=[];LT.bruto='';fLancar('colar')}
   else if(a==='lt-enviar-tudo')enviarConf();
   else if(a==='lt-ler'){const o=lerBoletimTexto($('lt-bruto').value),f=$('f-lanc');let n=0;Object.entries(o).forEach(([k,v])=>{if(f[k]){f[k].value=v;n++}});toast(n?n+' campo(s) preenchido(s). Confira.':'Não achei números no texto.')}

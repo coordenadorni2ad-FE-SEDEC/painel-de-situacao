@@ -26,7 +26,6 @@ const TIPOS = {
   CEMADEN: ['rio', 'chuva', 'vento', 'tempo', 'imprensa', 'nota'],
   CGREE: ['energia', 'imprensa', 'nota'],
   CESTAD: ['sisgeo', 'resposta', 'imprensa', 'nota'],
-  FESEDEC: ['sisgeo', 'resposta', 'imprensa', 'nota'],
   REDEC: ['boletim', 'situacao', 'imprensa', 'nota'],
   ADMIN: ['rio', 'chuva', 'vento', 'tempo', 'energia', 'sisgeo', 'resposta', 'boletim', 'situacao', 'imprensa', 'nota']
 };
@@ -154,7 +153,7 @@ function setup() {
   // códigos de órgãos criados depois da instalação (ex.: FE-SEDEC) entram sem mexer nos existentes
   if (ac.getLastRow() >= 2) {
     const tem = ac.getRange(2, 2, ac.getLastRow() - 1, 1).getValues().map(r => String(r[0]).toUpperCase());
-    if (tem.indexOf('FESEDEC') < 0) ac.appendRow([codigo_(), 'FESEDEC', '', 'FE-SEDEC: ocorrências SISGEO, deslocamentos e ajuda humanitária', true]);
+    if (tem.indexOf('FESEDEC') < 0) ac.appendRow([codigo_(), 'FESEDEC', '', 'FE-SEDEC: administrador (lança tudo, edita, conclui e reabre eventos)', true]);
   }
   if (ac.getLastRow() < 2) {
     const nomesRedec = {};
@@ -164,7 +163,7 @@ function setup() {
       [codigo_(), 'CEMADEN', '', 'CEMADEN-RJ: rio, chuva, vento, temperatura e umidade', true],
       [codigo_(), 'CGREE', '', 'CGREE: energia elétrica', true],
       [codigo_(), 'CESTAD', '', 'CESTAD: ocorrências SISGEO, deslocamentos e ajuda humanitária', true],
-      [codigo_(), 'FESEDEC', '', 'FE-SEDEC: ocorrências SISGEO, deslocamentos e ajuda humanitária', true]
+      [codigo_(), 'FESEDEC', '', 'FE-SEDEC: administrador (lança tudo, edita, conclui e reabre eventos)', true]
     ];
     for (let r = 1; r <= 11; r++) linhas.push([codigo_(), 'REDEC', r, 'REDEC ' + r + ' – ' + nomesRedec[r] + ': lança só nos próprios municípios', true]);
     ac.getRange(2, 1, linhas.length, 5).setValues(linhas);
@@ -274,7 +273,7 @@ const ACOES = {
 
   editar_evento(b, p) {
     const ev = evento_(b.evento_id);
-    if (p.perfil !== 'ADMIN' && ev.aberto_ente !== ente_(p)) throw new Error('só o NI²AD ou quem abriu o evento pode editar');
+    if (!adm_(p) && ev.aberto_ente !== ente_(p)) throw new Error('só o NI²AD, a FE-SEDEC ou quem abriu o evento pode editar');
     const novo = { atualizado_em: new Date() };
     ['nome', 'cobrade', 'descricao'].forEach(k => { if (b[k] !== undefined) novo[k] = b[k]; });
     atualizar_('EVENTOS', ev._linha, novo);
@@ -295,7 +294,7 @@ const ACOES = {
   municipio_status(b, p, autor) {
     const ev = evento_(b.evento_id);
     const m = munOficial_(b.municipio);
-    if (p.perfil !== 'ADMIN') { if (p.perfil !== 'REDEC') throw new Error('só a REDEC do município ou o NI²AD encerram um município'); podeMunicipio_(p, m); }
+    if (!adm_(p)) { if (p.perfil !== 'REDEC') throw new Error('só a REDEC do município, o NI²AD ou a FE-SEDEC encerram um município'); podeMunicipio_(p, m); }
     if (ev.status === 'Concluído') throw new Error('evento já concluído');
     const ja = ler_('EVENTO_MUNICIPIOS').find(x => x.evento_id === ev.evento_id && x.municipio === m);
     if (!ja) throw new Error('município não está no evento');
@@ -308,13 +307,13 @@ const ACOES = {
     const ev = evento_(b.evento_id);
     if (ev.status === 'Concluído') throw new Error('evento já concluído');
     let ente = ente_(p);
-    if (b.ente && b.ente !== ente) { if (p.perfil !== 'ADMIN') throw new Error('você só encerra a participação do seu órgão'); ente = b.ente; }
+    if (b.ente && b.ente !== ente) { if (!adm_(p)) throw new Error('você só encerra a participação do seu órgão'); ente = b.ente; }
     participacao_(ev.evento_id, ente, b.status === 'Encerrado' ? 'Encerrado' : 'Ativo', autor);
     return {};
   },
 
   concluir_evento(b, p, autor) {
-    if (p.perfil !== 'ADMIN') throw new Error('só o NI²AD conclui eventos');
+    if (!adm_(p)) throw new Error('só o NI²AD ou a FE-SEDEC concluem eventos');
     const ev = evento_(b.evento_id);
     const agora = new Date();
     atualizar_('EVENTOS', ev._linha, { status: 'Concluído', fim: agora, concluido_por: autor || 'NI²AD', atualizado_em: agora });
@@ -322,7 +321,7 @@ const ACOES = {
   },
 
   reabrir_evento(b, p) {
-    if (p.perfil !== 'ADMIN') throw new Error('só o NI²AD reabre eventos');
+    if (!adm_(p)) throw new Error('só o NI²AD ou a FE-SEDEC reabrem eventos');
     const ev = evento_(b.evento_id);
     atualizar_('EVENTOS', ev._linha, { status: 'Aberto', fim: '', concluido_por: '', atualizado_em: new Date() });
     return {};
@@ -346,7 +345,7 @@ const ACOES = {
         if (!ev) throw new Error('evento não encontrado');
         if (ev.status === 'Concluído') throw new Error('evento já concluído pelo NI²AD');
         const tipo = String(it.tipo || '');
-        if ((TIPOS[p.perfil] || []).indexOf(tipo) < 0) throw new Error('o seu código não lança "' + tipo + '"');
+        if ((TIPOS[adm_(p) ? 'ADMIN' : p.perfil] || []).indexOf(tipo) < 0) throw new Error('o seu código não lança "' + tipo + '"');
         const m = munOficial_(it.municipio);
         if (!m) throw new Error('município não reconhecido');
         podeMunicipio_(p, m);
@@ -373,7 +372,7 @@ const ACOES = {
   editar_lancamento(b, p) {
     const l = ler_('LANCAMENTOS').find(x => x.lanc_id === String(b.lanc_id));
     if (!l) throw new Error('lançamento não encontrado');
-    if (p.perfil !== 'ADMIN' && l.ente !== ente_(p)) throw new Error('você só corrige lançamentos do seu órgão');
+    if (!adm_(p) && l.ente !== ente_(p)) throw new Error('você só corrige lançamentos do seu órgão');
     const novo = { editado_em: new Date() };
     if (b.valor !== undefined) novo.valor = b.valor === '' ? '' : Number(b.valor);
     if (b.texto !== undefined) novo.texto = String(b.texto);
@@ -386,13 +385,15 @@ const ACOES = {
   excluir_lancamento(b, p) {
     const l = ler_('LANCAMENTOS').find(x => x.lanc_id === String(b.lanc_id));
     if (!l) return {};
-    if (p.perfil !== 'ADMIN' && l.ente !== ente_(p)) throw new Error('você só exclui lançamentos do seu órgão');
+    if (!adm_(p) && l.ente !== ente_(p)) throw new Error('você só exclui lançamentos do seu órgão');
     atualizar_('LANCAMENTOS', l._linha, { excluido: true, editado_em: new Date() });
     return {};
   }
 };
 
 /* ---------------- regras ---------------- */
+// NI²AD e FE-SEDEC têm permissão de administrador
+function adm_(p) { return p.perfil === 'ADMIN' || p.perfil === 'FESEDEC'; }
 function ente_(p) { return p.perfil === 'REDEC' ? 'REDEC ' + p.redec : (NOMES_ENTE[p.perfil] || p.perfil); }
 
 function perfil_(token) {
