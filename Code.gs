@@ -31,7 +31,7 @@ const TIPOS = {
 };
 const NOMES_ENTE = { CEMADEN: 'CEMADEN-RJ', CGREE: 'CGREE', CESTAD: 'CESTAD', FESEDEC: 'FE-SEDEC', ADMIN: 'NI²AD' };
 
-// Alertas e alarmes: planilha da FSCDEC (a conta dona deste script precisa ter acesso de leitura)
+// Alertas e alarmes: planilha da FE-SEDEC (a conta dona deste script precisa ter acesso de leitura)
 const ALERTAS_ID = '1SN6hpLNlyKrSYUSu0gUlzF8OaIUeuDMA4i0Gq3bpeGY';
 const ALERTAS_ABA = 'ALERTAS-MENSAGENS';
 
@@ -210,7 +210,7 @@ function doGet(e) {
   });
 }
 
-// lê a aba de alertas da FSCDEC (DATA, MENSAGEM) a partir de um dia antes do período pedido
+// lê a aba de alertas da FE-SEDEC (DATA, MENSAGEM) a partir de um dia antes do período pedido
 function alertas_(de) {
   try {
     const cache = CacheService.getScriptCache(), chave = 'al_' + (de || 'tudo');

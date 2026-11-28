@@ -331,7 +331,7 @@ function boletinsBC(ev,m){
     f:{desalojados:n('desalojados'),desabrigados:n('desabrigados'),afetados:n('afetados'),obitos:n('obitos'),feridos:n('feridos'),desaparecidos:n('desaparecidos')},
     se:u.se||'',ajuda:u.ajuda||'',t:dt(u.recebido_em)||dt(u.data),hora:mm.hora_atualizacao||''};
 }
-// alertas da planilha da FSCDEC (aba ALERTAS-MENSAGENS), lidos pelo Apps Script
+// alertas da planilha da FE-SEDEC (aba ALERTAS-MENSAGENS), lidos pelo Apps Script
 const NOMES_REG=Object.entries(REDECS).map(([r,[n]])=>[+r,n]).sort((a,b)=>b[1].length-a[1].length);
 let cacheAl=null;
 function alertas(){
@@ -735,8 +735,8 @@ function visaoMun(ev,m,L){
     ${bc&&bc.missao.situacao_atual?`<div class="sub"><b>Situação (Boletim de Campo):</b> ${esc(bc.missao.situacao_atual)}</div>`:''}
     ${bc&&bc.ocs.length?`<ul class="lista">${bc.ocs.slice(0,6).map(o=>`<li>${esc(o.descricao)} <span class="q">${esc(o.tipo)}</span></li>`).join('')}${bc.ocs.length>6?`<li class="q">e mais ${bc.ocs.length-6}</li>`:''}</ul>`:''}
     ${r.sit?`<div class="sub"><b>Situação ${esc(hm(r.sit._t))}:</b> ${esc(r.sit.texto)}</div>`:''}`:cardVazio('Aguardando a REDEC. Os boletins enviados pelo Boletim de Campo aparecem aqui sozinhos.')}</section>`;
-  // alerta e alarme (planilha da FSCDEC)
-  h+=`<section class="card"><h2>🚨 Alerta e alarme <span class="fonte">FSCDEC · CEMADEN-RJ</span></h2>${al.length?`<ul class="lista">${al.slice(0,8).map(a=>`<li><b>${esc(a.tipo)}</b> <span class="q">${esc(dmhm(a.t))}${a.regional?' · alerta regional':''}</span><br>${esc(a.sms||a.titulo)}${a.vig?`<div class="q">Vigência: ${esc(a.vig)}</div>`:''}</li>`).join('')}</ul>`:cardVazio('Nenhum SMS, sirene ou Cell Broadcast registrado para este município no período do evento.')}</section>`;
+  // alerta e alarme (planilha da FE-SEDEC)
+  h+=`<section class="card"><h2>🚨 Alerta e alarme <span class="fonte">FE-SEDEC · CEMADEN-RJ</span></h2>${al.length?`<ul class="lista">${al.slice(0,8).map(a=>`<li><b>${esc(a.tipo)}</b> <span class="q">${esc(dmhm(a.t))}${a.regional?' · alerta regional':''}</span><br>${esc(a.sms||a.titulo)}${a.vig?`<div class="q">Vigência: ${esc(a.vig)}</div>`:''}</li>`).join('')}</ul>`:cardVazio('Nenhum SMS, sirene ou Cell Broadcast registrado para este município no período do evento.')}</section>`;
   // imprensa
   h+=`<section class="card"><h2>📰 Imprensa e redes sociais</h2>${r.imp.length?`<ul class="lista">${r.imp.slice().reverse().map(x=>{const u=(x.extra||{}).url||'';return`<li>${u?`<a href="${esc(/^https?:/i.test(u)?u:'https://'+u)}" target="_blank" rel="noopener">${esc(x.texto||u)}</a>`:esc(x.texto)}<div class="q">${esc((x.extra||{}).veiculo||'')} ${esc(dmhm(x._t))}</div></li>`}).join('')}</ul>`:cardVazio('Nenhuma matéria ou postagem registrada.')}</section>`;
   h+=`<section class="card l8"><h2>🕒 Linha do tempo · ${esc(nm)}</h2>${linhaTempo(r.l.slice().reverse(),false)}</section>`;
