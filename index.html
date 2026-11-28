@@ -367,7 +367,7 @@ function alertasDe(ev,m){const i=dt(ev.inicio),f=dt(ev.fim)||new Date();if(!i)re
 const CRIT=['Chuva e vento','Alagamento e inundação','Queda de árvore e destelhamento','Movimento de massa','Mobilidade','Energia e serviços essenciais','Alerta e alarme','Danos materiais','Demanda operacional','Danos humanos'];
 let cacheMun={};
 function dadosMun(ev,m,L){
-  const k=ev.evento_id+'|'+m+'|'+L.length+'|'+(D.alertas||[]).length+'|'+bcOk;if(cacheMun[k])return cacheMun[k];
+  const k=ev.evento_id+'|'+ev.inicio+'|'+m+'|'+L.length+'|'+(D.alertas||[]).length+'|'+bcOk;if(cacheMun[k])return cacheMun[k];
   const r=resumoMun(L,m),bc=boletinsBC(ev,m),al=alertasDe(ev,m);
   return cacheMun[k]={r,bc,al,icr:icrMun(r,bc,al)};
 }
@@ -619,8 +619,15 @@ function visaoEstadual(){
   const porMun={};pares.forEach(p=>{const x=porMun[p.m]||(porMun[p.m]={eventos:new Set(),sis:0,desal:0,pico:0,ult:null,alerta:false,grau:0});x.grau=Math.max(x.grau,p.d.icr.grau);x.eventos.add(p.ev.evento_id);
     if(p.r.sis)x.sis+=+p.r.sis.valor||0;x.desal+=(+p.d.icr.f.desalojados||0)+(+p.d.icr.f.desabrigados||0);
     p.r.energia.forEach(l=>{x.pico=Math.max(x.pico,+l.valor||0)});const u=p.r.l.length?p.r.l[p.r.l.length-1]._t:dt(p.ev.inicio);if(!x.ult||u>x.ult)x.ult=u;if(p.r.alerta&&p.ev.status!=='Concluído')x.alerta=true});
+  // boletins do Boletim de Campo no período que não estão dentro de nenhum evento
+  const dDe=S.f.de||'0000',dAte=S.f.ate||'9999',cobertos=pares.map(p=>({m:p.m,a:isoDia(new Date(+dt(p.ev.inicio)-864e5)),b:isoDia(dt(p.ev.fim)||new Date())}));
+  const soltos={};(DBC.municipios||[]).forEach(u=>{const d=dataDia(u.data);if(!d||d<dDe||d>dAte||!MUN_REDEC[u.municipio])return;if(S.f.redec&&MUN_REDEC[u.municipio]!=S.f.redec)return;if(S.f.mun&&u.municipio!==S.f.mun)return;
+    if(cobertos.some(c=>c.m===u.municipio&&d>=c.a&&d<=c.b))return;const s=soltos[u.municipio]||(soltos[u.municipio]={a:d,b:d,n:0});s.a=d<s.a?d:s.a;s.b=d>s.b?d:s.b;s.n++});
+  let nBol=0;Object.entries(soltos).forEach(([m,s])=>{const pseudo={evento_id:'BC',inicio:s.a+'T12:00:00',fim:s.b+'T23:59:59'},bc=boletinsBC(pseudo,m);if(!bc)return;nBol+=s.n;
+    const ic=icrMun(resumoMun([],m),bc,alertasDe(pseudo,m));const x=porMun[m]||(porMun[m]={eventos:new Set(),sis:0,desal:0,pico:0,ult:null,alerta:false,grau:0,bol:0});
+    x.bol=(x.bol||0)+s.n;x.grau=Math.max(x.grau,ic.grau);x.desal+=(+ic.f.desalojados||0)+(+ic.f.desabrigados||0);if(!x.ult||bc.t>x.ult)x.ult=bc.t});
   const mus=Object.keys(porMun),soma=k=>mus.reduce((s,m)=>s+porMun[m][k],0);
-  const cont={};mus.forEach(m=>cont[m]=porMun[m].eventos.size);
+  const cont={};mus.forEach(m=>cont[m]=porMun[m].eventos.size+(porMun[m].bol?1:0));
   const abertosN=evs.filter(e=>e.status!=='Concluído').length;
   const munOpts=(S.f.redec?REDECS[S.f.redec][1]:TODOS).slice().sort((a,b)=>a.localeCompare(b,'pt-BR'));
   let h=`<section class="filtros-e">
@@ -630,15 +637,15 @@ function visaoEstadual(){
     <label>Município<select id="f-mun"><option value="">Todos</option>${munOpts.map(m=>`<option ${S.f.mun===m?'selected':''}>${esc(m)}</option>`).join('')}</select></label>
     <button class="bt peq" data-a="limpar-f">Limpar filtros</button></section>`;
   h+=`<div class="kpis">
-    <div class="kpi"><span>Eventos</span><b>${evs.length}</b><small>${abertosN} aberto(s) agora</small></div>
+    <div class="kpi"><span>Eventos</span><b>${evs.length}</b><small>${abertosN} aberto(s) agora${nBol?' · + '+nBol+' boletim(ns) fora de evento':''}</small></div>
     <div class="kpi"><span>Municípios afetados</span><b>${mus.length}</b><small>de 92 no estado</small></div>
     <div class="kpi"><span>População</span><b>${fmt(mus.reduce((s,m)=>s+(POP[m]||0),0))}</b><small>dos municípios afetados</small></div>
     <div class="kpi"><span>Sem energia (pico)</span><b>${fmt(soma('pico'))}</b><small>maior valor de cada município</small></div>
     <div class="kpi"><span>Ocorrências SISGEO</span><b>${fmt(soma('sis'))}</b><small>último total de cada evento</small></div>
     <div class="kpi"><span>Desalojados + desabrigados</span><b>${fmt(soma('desal'))}</b><small>último boletim de cada evento</small></div></div>`;
-  h+=`<div class="grade"><section class="card l6"><h2>Mapa do período <span class="fonte">cor = nº de eventos</span></h2><div class="mapa" style="height:420px" data-cont='${esc(JSON.stringify(cont))}'></div><div class="dica">Toque num município para filtrar; toque de novo para tirar o filtro.</div></section>
+  h+=`<div class="grade"><section class="card l6"><h2>Mapa do período <span class="fonte">cor = nº de eventos e boletins</span></h2><div class="mapa" style="height:420px" data-cont='${esc(JSON.stringify(cont))}'></div><div class="dica">Toque num município para filtrar; toque de novo para tirar o filtro.</div></section>
     <section class="card l6"><h2>Eventos do período</h2>${evs.length?`<div class="tabela"><table><thead><tr><th>Evento</th><th>Período</th><th>Municípios</th></tr></thead><tbody>${evs.map(e=>{const ms=munsDo(e.evento_id).map(m=>m.municipio);return`<tr class="clic" data-ev="${esc(e.evento_id)}"><td>${e.status!=='Concluído'?'<span class="st Solicitado">ao vivo</span> ':''}<b>${esc(e.nome)}</b><div class="q dica" style="margin:0">${esc(D.participacoes.filter(p=>p.evento_id===e.evento_id).map(p=>p.ente).join(' · '))}</div></td><td style="white-space:nowrap">${esc(dmhm(dt(e.inicio)))}<br>${e.status==='Concluído'?esc(dmhm(dt(e.fim))):'em andamento'}</td><td>${esc(ms.slice(0,6).join(', '))}${ms.length>6?' e mais '+(ms.length-6):''}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum evento no período e filtros escolhidos.')}</section>
-    <section class="card l12"><h2>Municípios atingidos no período</h2>${mus.length?`<div class="tabela"><table><thead><tr><th>Município</th><th>Maior grau</th><th>REDEC</th><th>População</th><th>Eventos</th><th>SISGEO</th><th>Desal. + desab.</th><th>Pico sem energia</th><th>Última informação</th></tr></thead><tbody>${mus.sort((a,b)=>porMun[b].eventos.size-porMun[a].eventos.size||porMun[b].sis-porMun[a].sis).map(m=>{const x=porMun[m];return`<tr class="clic" data-fmun="${esc(m)}"><td>${x.alerta?'<span class="ponto" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--critico)" title="Rio acima da cota de alerta"></span> ':''}<b>${esc(m)}</b></td><td>${seloG(x.grau)}</td><td>${esc(MUN_REDEC[m])}</td><td>${fmt(POP[m])}</td><td>${x.eventos.size}</td><td>${fmt(x.sis)}</td><td>${fmt(x.desal)}</td><td>${fmt(x.pico)}</td><td>${esc(dmhm(x.ult))}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum município atingido no período.')}</section></div>`;
+    <section class="card l12"><h2>Municípios atingidos no período</h2>${mus.length?`<div class="tabela"><table><thead><tr><th>Município</th><th>Maior grau</th><th>REDEC</th><th>População</th><th>Eventos</th><th>Boletins avulsos</th><th>SISGEO</th><th>Desal. + desab.</th><th>Pico sem energia</th><th>Última informação</th></tr></thead><tbody>${mus.sort((a,b)=>porMun[b].eventos.size-porMun[a].eventos.size||porMun[b].sis-porMun[a].sis).map(m=>{const x=porMun[m];return`<tr class="clic" data-fmun="${esc(m)}"><td>${x.alerta?'<span class="ponto" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--critico)" title="Rio acima da cota de alerta"></span> ':''}<b>${esc(m)}</b></td><td>${seloG(x.grau)}</td><td>${esc(MUN_REDEC[m])}</td><td>${fmt(POP[m])}</td><td>${x.eventos.size}</td><td>${x.bol?x.bol+' <span class="dica">(Boletim de Campo)</span>':'—'}</td><td>${fmt(x.sis)}</td><td>${fmt(x.desal)}</td><td>${fmt(x.pico)}</td><td>${esc(dmhm(x.ult))}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum município atingido no período.')}</section></div>`;
   return h;
 }
 function cabEvento(ev,L){
@@ -651,6 +658,7 @@ function cabEvento(ev,L){
     ${ev.descricao?`<div class="sub" style="margin-top:6px">${esc(ev.descricao)}</div>`:''}</div>
     <div class="acoes" style="margin:0">
       <button class="bt" data-a="relatorio">🖨️ Relatório (PDF)</button>
+      ${!conc&&(ADM()||(S.cfg.ente&&S.cfg.ente===ev.aberto_ente))?'<button class="bt" data-a="editar-ev">✎ Editar</button>':''}
       ${!conc&&S.cfg.ente&&!ADM()?(meu&&meu.status==='Encerrado'?'<button class="bt" data-a="part-ativa">↺ Retomar participação</button>':'<button class="bt" data-a="part-enc">Encerrar participação do '+esc(S.cfg.ente)+'</button>'):''}
       ${ADM()?(conc?'<button class="bt" data-a="reabrir-ev">↺ Reabrir evento</button>':'<button class="bt pri" data-a="concluir-ev">✓ Concluir evento</button>'):''}
     </div></section>${conc?'<p class="aviso">Evento concluído. Os dados ficam só para consulta e relatório.</p>':''}`;
@@ -787,7 +795,9 @@ function fAbrir(){
     <form class="form" id="f-abrir">
       <label class="f">Nome do evento<input name="nome" required value="${esc(sug)}"></label>
       <label>Tipo (COBRADE)<select name="cobrade">${COBRADES.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
-      <label>Observação<input name="descricao" placeholder="opcional"></label>
+      <label>Início do evento<input type="datetime-local" name="inicio" value="${inputLocal(new Date())}"></label>
+      <label class="f">Observação<input name="descricao" placeholder="opcional"></label>
+      <p class="dica f">Se o evento começou antes, ajuste o início: os boletins do Boletim de Campo desde um dia antes dessa data entram no painel.</p>
       <div class="f"><div class="dica" style="font-weight:600;color:var(--texto2)">Municípios afetados</div><div class="checks">${redecs.map(r=>`<b>REDEC ${r} – ${esc(REDECS[r][0])}</b>${REDECS[r][1].map(m=>`<label><input type="checkbox" name="mun" value="${esc(m)}"> ${esc(m)}</label>`).join('')}`).join('')}</div></div>
       <div class="erro f" id="ab-erro"></div>
       <div class="acoes f"><span class="grow"></span><button class="bt pri" type="submit">Abrir evento</button></div>
@@ -797,10 +807,19 @@ async function abrir(form){
   const mus=[...form.querySelectorAll('input[name=mun]:checked')].map(i=>i.value);
   if(!mus.length){$('ab-erro').textContent='Escolha pelo menos um município.';return}
   $('ab-erro').textContent='Abrindo…';
-  try{const j=await post('abrir_evento',{nome:form.nome.value,cobrade:form.cobrade.value,descricao:form.descricao.value,municipios:mus});S.ev=j.evento_id;S.mun='geral';salvar();fecha();toast('Evento aberto');await buscar()}
+  try{const j=await post('abrir_evento',{nome:form.nome.value,cobrade:form.cobrade.value,descricao:form.descricao.value,inicio:form.inicio.value?isoLocal(new Date(form.inicio.value)):'',municipios:mus});S.ev=j.evento_id;S.mun='geral';salvar();fecha();toast('Evento aberto');await buscar()}
   catch(e){$('ab-erro').textContent=e.message}
 }
 
+function fEditar(){const ev=eventoAtual();if(!ev)return;
+  folha(`${cab('✎ Editar evento')}<form class="form" id="f-editar">
+    <label class="f">Nome<input name="nome" required value="${esc(ev.nome)}"></label>
+    <label>Tipo (COBRADE)<select name="cobrade">${COBRADES.map(c=>`<option ${c===ev.cobrade?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+    <label>Início do evento<input type="datetime-local" name="inicio" value="${esc(inputLocal(dt(ev.inicio)||new Date()))}"></label>
+    <label class="f">Observação<input name="descricao" value="${esc(ev.descricao||'')}"></label>
+    <div class="erro f" id="ed-erro"></div><div class="acoes f"><span class="grow"></span><button class="bt pri" type="submit">Salvar</button></div></form>`)}
+async function editarEv(f){const ev=eventoAtual();$('ed-erro').textContent='Salvando…';
+  try{await post('editar_evento',{evento_id:ev.evento_id,nome:f.nome.value,cobrade:f.cobrade.value,descricao:f.descricao.value,inicio:f.inicio.value?isoLocal(new Date(f.inicio.value)):''});fecha();toast('Evento atualizado');cacheMun={};await buscar()}catch(e){$('ed-erro').textContent=e.message}}
 function fEncerrados(){
   const c=concluidos();
   folha(`${cab('📁 Eventos encerrados')}${c.length?`<ul class="lista">${c.map(e=>`<li><button class="bt" style="width:100%;justify-content:flex-start;white-space:normal;text-align:left;min-height:52px" data-a="ver-ev" data-id="${esc(e.evento_id)}"><span><b>${esc(e.nome)}</b><br><span class="q">${esc(dmhm(dt(e.inicio)))} a ${esc(dmhm(dt(e.fim)))} · ${esc(e.cobrade||'')}</span></span></button></li>`).join('')}</ul>`:'<p class="vazio">Nenhum evento encerrado ainda.</p>'}`);
@@ -1001,6 +1020,7 @@ document.addEventListener('click',async e=>{
   else if(a==='encerrados')fEncerrados();
   else if(a==='ver-ev'){extraEv=b.dataset.id;S.ev=b.dataset.id;S.mun='geral';fecha();await buscar()}
   else if(a==='relatorio')relatorio();
+  else if(a==='editar-ev')fEditar();
   else if(a==='lt-tipo'){if($('lt-mun'))LT.mun=$('lt-mun').value;if($('lt-colar'))LT.bruto=$('lt-colar').value;LT.ev=$('lt-ev').value;fLancar(b.dataset.t)}
   else if(a==='lt-prompt')copiar((PROMPTS[S.cfg.perfil]||PROMPTS.CESTAD)+LINK_PROMPT,'Prompt copiado. Cole na sua IA como primeira mensagem.');
   else if(a==='lt-ler-tudo'){LT.bruto=$('lt-colar').value;LT.itens=lerColado(LT.bruto).map(it=>Object.assign({incluir:(tiposMeus()).includes(it.tipo)},it));desenharConf();const c=$('conf');if(c)c.scrollIntoView({behavior:'smooth'})}
@@ -1020,6 +1040,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(f.id==='f-acesso')entrar(Object.fromEntries(new FormData(f)));
   else if(f.id==='f-abrir')abrir(f);
+  else if(f.id==='f-editar')editarEv(f);
   else if(f.id==='f-lanc')lancar(f);
 });
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.ci!==undefined)editarConf(e)});

@@ -265,7 +265,8 @@ const ACOES = {
     mus.forEach(m => podeMunicipio_(p, m));
     const id = 'E' + Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'yyyyMMddHHmm') + codigo_().slice(0, 3);
     const agora = new Date();
-    anexar_('EVENTOS', { evento_id: id, nome: nome, cobrade: b.cobrade || '', descricao: b.descricao || '', status: 'Aberto', inicio: agora, fim: '', aberto_por: autor, aberto_ente: ente_(p), concluido_por: '', atualizado_em: agora });
+    const inicio = inicio_(b.inicio, agora);
+    anexar_('EVENTOS', { evento_id: id, nome: nome, cobrade: b.cobrade || '', descricao: b.descricao || '', status: 'Aberto', inicio: inicio, fim: '', aberto_por: autor, aberto_ente: ente_(p), concluido_por: '', atualizado_em: agora });
     mus.forEach(m => anexar_('EVENTO_MUNICIPIOS', { evento_id: id, municipio: m, redec: redecDe_(m), status: 'Ativo', adicionado_por: autor || ente_(p), adicionado_em: agora, encerrado_por: '', encerrado_em: '' }));
     participacao_(id, ente_(p), 'Ativo', autor);
     return { evento_id: id };
@@ -276,6 +277,7 @@ const ACOES = {
     if (!adm_(p) && ev.aberto_ente !== ente_(p)) throw new Error('só o NI²AD, a FE-SEDEC ou quem abriu o evento pode editar');
     const novo = { atualizado_em: new Date() };
     ['nome', 'cobrade', 'descricao'].forEach(k => { if (b[k] !== undefined) novo[k] = b[k]; });
+    if (b.inicio) novo.inicio = inicio_(b.inicio, new Date());
     atualizar_('EVENTOS', ev._linha, novo);
     return {};
   },
@@ -392,6 +394,14 @@ const ACOES = {
 };
 
 /* ---------------- regras ---------------- */
+// início informado pelo órgão (pode ser no passado; no futuro, no máximo 1 hora, para tolerar relógio adiantado)
+function inicio_(v, padrao) {
+  if (!v) return padrao;
+  const d = new Date(v);
+  if (isNaN(d)) throw new Error('data de início inválida');
+  if (d.getTime() > Date.now() + 3600000) throw new Error('o início não pode ser no futuro');
+  return d;
+}
 // NI²AD e FE-SEDEC têm permissão de administrador
 function adm_(p) { return p.perfil === 'ADMIN' || p.perfil === 'FESEDEC'; }
 function ente_(p) { return p.perfil === 'REDEC' ? 'REDEC ' + p.redec : (NOMES_ENTE[p.perfil] || p.perfil); }
