@@ -156,7 +156,7 @@ const REDECS={"1":["Capital",["Rio de Janeiro"]],"2":["Baixada Fluminense",["Bel
 const POP={"Rio de Janeiro":6211423,"Belford Roxo":483087,"Duque de Caxias":808152,"Guapimirim":51696,"Magé":228127,"Mesquita":167128,"Nilópolis":146774,"Nova Iguaçu":785882,"São João de Meriti":440962,"Cachoeiras de Macacu":56943,"Itaboraí":224267,"Maricá":197300,"Niterói":481758,"São Gonçalo":896744,"Tanguá":31086,"Angra dos Reis":167418,"Mangaratiba":41220,"Paraty":44872,"Barra do Piraí":92883,"Barra Mansa":169899,"Comendador Levy Gasparian":8741,"Itatiaia":30908,"Paraíba do Sul":42063,"Paty do Alferes":29619,"Pinheiral":24298,"Porto Real":20373,"Quatis":13682,"Resende":129612,"Rio das Flores":8954,"Três Rios":78346,"Valença":67753,"Vassouras":33976,"Volta Redonda":261584,"Engenheiro Paulo de Frontin":12242,"Itaguaí":116841,"Japeri":96289,"Mendes":17502,"Miguel Pereira":26578,"Paracambi":41375,"Piraí":27474,"Queimados":140523,"Rio Claro":17401,"Seropédica":80596,"Areal":11828,"Carmo":17198,"Petrópolis":278881,"São José do Vale do Rio Preto":22080,"Sapucaia":17729,"Sumidouro":15206,"Teresópolis":165123,"Bom Jardim":28102,"Cantagalo":19390,"Cordeiro":20783,"Duas Barras":10980,"Macuco":5415,"Nova Friburgo":189937,"Santa Maria Madalena":10232,"São Sebastião do Alto":7750,"Trajano de Moraes":10302,"Araruama":129669,"Armação dos Búzios":40006,"Arraial do Cabo":30986,"Cabo Frio":221987,"Casimiro de Abreu":46110,"Iguaba Grande":27920,"Macaé":246391,"Rio Bonito":56276,"Rio das Ostras":156491,"São Pedro da Aldeia":104029,"Saquarema":89559,"Silva Jardim":21352,"Campos dos Goytacazes":483551,"Carapebus":13847,"Conceição de Macabu":21104,"Quissamã":22393,"São Francisco de Itabapoana":45059,"São João da Barra":36573,"Aperibé":11034,"Bom Jesus do Itabapoana":35173,"Cambuci":14616,"Cardoso Moreira":12958,"Italva":14073,"Itaocara":22919,"Itaperuna":101041,"Laje do Muriaé":7336,"Miracema":26881,"Natividade":15074,"Porciúncula":17288,"Santo Antônio de Pádua":41325,"São Fidélis":38939,"São José de Ubá":7070,"Varre-Sai":10207};
 const FONTE_PADRAO='__FONTE__';
 const TIPOS_DE={CEMADEN:['rio','chuva','imprensa','nota'],CGREE:['energia','imprensa','nota'],CESTAD:['sisgeo','resposta','imprensa','nota'],REDEC:['boletim','situacao','imprensa','nota'],ADMIN:['rio','chuva','energia','sisgeo','resposta','boletim','situacao','imprensa','nota']};
-const ROT={rio:'🌊 Rio',chuva:'🌧️ Chuva',energia:'⚡ Energia',sisgeo:'📋 Ocorrências SISGEO',resposta:'🚚 Resposta',boletim:'📄 Boletim da REDEC',situacao:'📝 Situação',imprensa:'📰 Imprensa',nota:'💬 Nota'};
+const ROT={rio:'🌊 Rio',chuva:'🌧️ Chuva',energia:'⚡ Energia',sisgeo:'📋 Ocorrências SISGEO',resposta:'🚚 Resposta',boletim:'📄 Boletim da REDEC',situacao:'📝 Situação',imprensa:'📰 Imprensa e redes sociais',nota:'💬 Nota'};
 const ENTE_DE={CEMADEN:'CEMADEN-RJ',CGREE:'CGREE',CESTAD:'CESTAD',ADMIN:'NI²AD'};
 const TIPOS_SISGEO=['Alagamento','Inundação','Enxurrada','Deslizamento','Queda de árvore','Desabamento ou destelhamento','Outros'];
 const CAT_RESP=['Ajuda humanitária','Deslocamento de equipe','Recurso financeiro','Material ou equipamento','Outro'];
@@ -384,7 +384,7 @@ function visaoMun(ev,m,L){
   const b=r.bol,ex=b?b.extra||{}:{};
   h+=`<section class="card"><h2>📄 Situação da REDEC ${fonteDe(b||r.sit,'REDEC '+(MUN_REDEC[nm]||''))}</h2>${b||r.sit?`${b?`<div class="nums">${[['desalojados','Desalojados'],['desabrigados','Desabrigados'],['afetados','Afetados'],['obitos','Óbitos'],['feridos','Feridos'],['desaparecidos','Desaparecidos']].map(([k,t])=>`<div class="num"><b>${ex[k]===undefined||ex[k]===''?'—':fmt(ex[k])}</b><span>${t}</span></div>`).join('')}</div><div class="sub">${ex.se?'SE: <b>'+esc(ex.se)+'</b> · ':''}${ex.ajuda?'Ajuda humanitária: <b>'+esc(ex.ajuda)+'</b>':''}</div>`:''}${r.sit?`<div class="sub"><b>Situação ${esc(hm(r.sit._t))}:</b> ${esc(r.sit.texto)}</div>`:''}`:cardVazio('Aguardando a REDEC.')}</section>`;
   // imprensa
-  h+=`<section class="card"><h2>📰 Imprensa</h2>${r.imp.length?`<ul class="lista">${r.imp.slice().reverse().map(x=>{const u=(x.extra||{}).url||'';return`<li>${u?`<a href="${esc(/^https?:/i.test(u)?u:'https://'+u)}" target="_blank" rel="noopener">${esc(x.texto||u)}</a>`:esc(x.texto)}<div class="q">${esc((x.extra||{}).veiculo||'')} ${esc(dmhm(x._t))}</div></li>`}).join('')}</ul>`:cardVazio('Nenhuma reportagem registrada.')}</section>`;
+  h+=`<section class="card"><h2>📰 Imprensa e redes sociais</h2>${r.imp.length?`<ul class="lista">${r.imp.slice().reverse().map(x=>{const u=(x.extra||{}).url||'';return`<li>${u?`<a href="${esc(/^https?:/i.test(u)?u:'https://'+u)}" target="_blank" rel="noopener">${esc(x.texto||u)}</a>`:esc(x.texto)}<div class="q">${esc((x.extra||{}).veiculo||'')} ${esc(dmhm(x._t))}</div></li>`}).join('')}</ul>`:cardVazio('Nenhuma matéria ou postagem registrada.')}</section>`;
   h+=`<section class="card l8"><h2>🕒 Linha do tempo · ${esc(nm)}</h2>${linhaTempo(r.l.slice().reverse(),false)}</section>`;
   return h+'</div>';
 }
@@ -508,8 +508,10 @@ function formTipo(t){
       <label>Situação de Emergência<select name="se"><option value="">Não informado</option><option>Não</option><option>Sim – SE Nível I</option><option>Sim – SE Nível II</option><option>Em avaliação</option></select></label>
       <label>Ajuda humanitária<select name="ajuda"><option value="">Não informado</option><option>Não</option><option>Sim</option><option>Em avaliação</option></select></label>`;
     case'situacao':return`<label class="f">Situação agora<textarea name="texto" required placeholder="Ex.: Equipe da REDEC chegou ao município; Defesa Civil municipal monitora o Bairro Santa Inês."></textarea></label>`;
-    case'imprensa':return`<label class="f">Link da reportagem<input name="url" type="url" inputmode="url" placeholder="https://"></label>
-      <label>Título<input name="texto" placeholder="Ex.: Rio sobe e bairros ficam alagados"></label><label>Veículo<input name="veiculo" placeholder="Ex.: g1 Sul do Rio"></label>`;
+    case'imprensa':return`<label class="f">Link da matéria ou postagem<input name="url" type="url" inputmode="url" placeholder="https://"></label>
+      <label>Título ou resumo<input name="texto" placeholder="Ex.: Rio sobe e bairros ficam alagados"></label><label>Fonte<input name="veiculo" list="fontes" placeholder="Ex.: g1, Instagram, X"></label>
+      <datalist id="fontes">${['g1','TV Rio Sul','TV Globo','O Globo','Extra','O Dia','Band','Record','SBT','CNN Brasil','Rádio','Jornal local','Instagram','Facebook','X (Twitter)','TikTok','YouTube','WhatsApp','Prefeitura'].map(f=>`<option value="${f}">`).join('')}</datalist>
+      <p class="dica f">Vale matéria de jornal, TV, rádio ou postagem em rede social que cite o evento.</p>`;
     default:return`<label class="f">Nota<textarea name="texto" required></textarea></label>`;
   }
 }
@@ -538,7 +540,10 @@ async function lancar(form){
   else if(tipo==='resposta'){it.extra={categoria:f.categoria,status:f.status,quantidade:f.quantidade||''}}
   else if(tipo==='boletim'){const e={};['desalojados','desabrigados','afetados','obitos','feridos','desaparecidos'].forEach(k=>{if(f[k]!=='')e[k]=num(f[k])});e.se=f.se;e.ajuda=f.ajuda;it.extra=e;it.texto=(f.bruto||'').slice(0,5000);
     if(!Object.keys(e).some(k=>e[k]!==''&&e[k]!==undefined)){$('lt-erro').textContent='Preencha pelo menos um número.';return}}
-  else if(tipo==='imprensa'){it.extra={url:(f.url||'').trim(),veiculo:f.veiculo||''};if(!it.extra.url&&!it.texto){$('lt-erro').textContent='Cole o link ou escreva o título.';return}}
+  else if(tipo==='imprensa'){it.extra={url:(f.url||'').trim(),veiculo:f.veiculo||''};if(!it.extra.url&&!it.texto){$('lt-erro').textContent='Cole o link ou escreva o título.';return}
+    const chaveUrl=u=>String(u||'').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/+$/,'');
+    const ja=it.extra.url&&lancs(ev).find(l=>l.tipo==='imprensa'&&chaveUrl((l.extra||{}).url)===chaveUrl(it.extra.url));
+    if(ja){$('lt-erro').textContent='Este link já foi lançado'+(ja.municipio?' em '+ja.municipio:'')+' às '+hm(ja._t)+(ja.ente?' por '+ja.ente:'')+'.';return}}
   if(['rio','chuva','energia'].includes(tipo)&&(it.valor===''||isNaN(it.valor))){$('lt-erro').textContent='Digite o número.';return}
   S.fila.push(it);LT.mun=mun;LT.ev=ev;S.ev=ev;if(S.mun==='geral'||S.mun!==mun)S.mun=mun;salvar();
   toast(navigator.onLine?'Lançado ✓':'Sem sinal: guardado na fila');
@@ -558,6 +563,7 @@ function relatorio(){
     if(r.energia.length)h+=`<div class="bloco"><b>Unidades sem energia</b>${grafico(r.energia,{w:440,h:150,cor:'#b7791f'})}</div>`;
     h+=`</div><div class="bloco"><b>Números:</b> SISGEO ${r.sis?fmt(r.sis.valor):'—'} ocorrências · desalojados ${fmt(ex.desalojados)} · desabrigados ${fmt(ex.desabrigados)} · óbitos ${fmt(ex.obitos)}${ex.se?' · SE: '+esc(ex.se):''}</div>`;
     if(r.resp.length)h+=`<div class="bloco"><b>Resposta e ajuda humanitária</b><ul>${r.resp.map(x=>`<li>${esc(dmhm(x._t))} – ${textoLanc(x)}</li>`).join('')}</ul></div>`;
+    if(!r.l.length){h+='<div class="bloco">Sem lançamentos para este município.</div>';return}
     h+=`<div class="bloco"><b>Linha do tempo</b><table><tbody>${r.l.map(l=>`<tr><td style="white-space:nowrap">${esc(dmhm(l._t))}</td><td>${esc(l.ente)}</td><td>${textoLanc(l)}</td></tr>`).join('')}</tbody></table></div>`;
   });
   h+=`<p style="color:#666;margin-top:16px">Gerado em ${esc(dmhm(new Date()))} pelo Painel de Situação · NI²AD/FE-SEDEC.</p>`;
