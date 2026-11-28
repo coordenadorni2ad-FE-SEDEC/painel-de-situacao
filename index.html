@@ -55,6 +55,16 @@ main{max-width:1400px;margin:0 auto;padding:12px 16px 40px}
 .part{font-size:12.5px;border-radius:999px;padding:3px 10px;background:#e8f3ec;color:var(--ok);font-weight:600}
 .part.enc{background:var(--sup2);color:var(--texto3)}
 .filtros-e{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);padding:10px 12px;margin-bottom:12px;box-shadow:var(--sombra)}.filtros-e .periodo{display:flex;gap:6px;flex-wrap:wrap}.filtros-e label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--texto2)}.filtros-e input,.filtros-e select{border:1px solid var(--borda);background:var(--sup2);border-radius:8px;padding:6px 8px;min-height:36px;font-size:14px;color:var(--texto)}
+.selo-g{display:inline-grid;place-items:center;min-width:42px;height:28px;padding:0 8px;border-radius:7px;font:700 14px "IBM Plex Mono",monospace;background:#f1f2f4;color:var(--texto2)}
+.selo-g.g1{background:#fbc4a0;color:#7a2c07}.selo-g.g2{background:#e8590c;color:#fff}.selo-g.g3{background:#7a2c07;color:#fff}.selo-g.gg{min-width:72px;height:56px;font-size:26px;border-radius:12px}
+.crits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.crit{border-radius:9px;padding:8px 10px;background:var(--sup2);border:1px solid var(--grade);display:grid;gap:2px}
+.crit b{font:700 13px "IBM Plex Mono",monospace}.crit span{font-size:12.5px;font-weight:600}.crit small{font-size:12px;color:var(--texto2)}
+.crit.g1{background:#fff1e8;border-color:#fbc4a0}.crit.g2{background:#fde3d1;border-color:#f7965e}.crit.g3{background:#f6d2bf;border-color:#b8420a}
+.conf{display:grid;gap:10px;margin:8px 0}.conf .item{border:1px solid var(--borda);border-radius:10px;padding:10px 12px;background:var(--sup2)}
+.conf .item h3{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center}.conf .item h3 label{margin-left:auto;font-weight:500;font-size:13px;display:flex;gap:6px;align-items:center}
+.conf .item .form{grid-template-columns:repeat(3,minmax(0,1fr))}.conf .item.off{opacity:.45}
+@media(max-width:900px){.crits{grid-template-columns:repeat(2,minmax(0,1fr))}.conf .item .form{grid-template-columns:1fr 1fr}}
 .aviso{background:var(--acento-suave);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
 .grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .card{grid-column:span 4;background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
@@ -77,10 +87,10 @@ main{max-width:1400px;margin:0 auto;padding:12px 16px 40px}
 .num{background:var(--sup2);border-radius:8px;padding:8px}
 .num b{display:block;font:600 22px "IBM Plex Mono",monospace}
 .num span{font-size:12px;color:var(--texto2)}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
 .kpi{background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);padding:12px 14px;box-shadow:var(--sombra)}
-.kpi span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--texto2);font-weight:600}
-.kpi b{display:block;font:600 26px "IBM Plex Mono",monospace;margin-top:4px}
+.kpi>span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--texto2);font-weight:600}
+.kpi>b{display:block;font:600 26px "IBM Plex Mono",monospace;margin-top:4px}
 .kpi small{color:var(--texto3);font-size:12px}
 .mapa{position:relative;z-index:0;height:340px;border-radius:10px;overflow:hidden;background:var(--sup2)}
 .mapa.peq{height:200px}
@@ -159,7 +169,7 @@ const FONTE_PADRAO='https://script.google.com/macros/s/AKfycbzoZ6nX5a5YNxdJ1X1Xf
 const TIPOS_DE={CEMADEN:['rio','chuva','imprensa','nota'],CGREE:['energia','imprensa','nota'],CESTAD:['sisgeo','resposta','imprensa','nota'],REDEC:['boletim','situacao','imprensa','nota'],ADMIN:['rio','chuva','energia','sisgeo','resposta','boletim','situacao','imprensa','nota']};
 const ROT={rio:'🌊 Rio',chuva:'🌧️ Chuva',energia:'⚡ Energia',sisgeo:'📋 Ocorrências SISGEO',resposta:'🚚 Resposta',boletim:'📄 Boletim da REDEC',situacao:'📝 Situação',imprensa:'📰 Imprensa e redes sociais',nota:'💬 Nota'};
 const ENTE_DE={CEMADEN:'CEMADEN-RJ',CGREE:'CGREE',CESTAD:'CESTAD',ADMIN:'NI²AD'};
-const TIPOS_SISGEO=['Alagamento','Inundação','Enxurrada','Deslizamento','Queda de árvore','Desabamento ou destelhamento','Outros'];
+const TIPOS_SISGEO=['Alagamento','Inundação','Enxurrada','Deslizamento','Queda de árvore','Desabamento ou destelhamento','Vias interditadas','Imóveis danificados ou interditados','Outros'];
 const CAT_RESP=['Ajuda humanitária','Deslocamento de equipe','Recurso financeiro','Material ou equipamento','Outro'];
 const ST_RESP=['Solicitado','Autorizado','Em deslocamento','Entregue'];
 const COBRADES=['1.3.2.1.4 – Chuvas Intensas','1.2.1.0.0 – Inundações','1.2.2.0.0 – Enxurradas','1.2.3.0.0 – Alagamentos','1.1.3.2.1 – Deslizamentos','1.3.2.1.5 – Vendavais','1.3.2.1.3 – Granizo','Outro'];
@@ -280,13 +290,275 @@ function montarMapas(){
         onEachFeature:(f,l)=>{const n=f.properties.name,c=cont[n]||0;l.bindTooltip(`<b>${esc(n)}</b><br>${c?c+' evento(s) no período':'sem eventos no período'}`,{sticky:true});l.on('click',()=>{S.f.mun=S.f.mun===n?'':n;if(S.f.mun&&S.f.redec&&MUN_REDEC[n]!=S.f.redec)S.f.redec='';salvar();desenhar()})}}).addTo(m);
       let b=null;if(S.f.redec)lay.eachLayer(l=>{if(MUN_REDEC[l.feature.properties.name]==S.f.redec)b=b?b.extend(l.getBounds()):l.getBounds()});
       m.fitBounds(b||lay.getBounds(),{padding:[10,10]});return}
+    const gr=el.dataset.graus?JSON.parse(el.dataset.graus):null;
     const m=L.map(el,{zoomControl:!foco,attributionControl:false,scrollWheelZoom:false,dragging:!foco||!L.Browser.mobile});mapas.push(m);
-    const lay=L.geoJSON(GEO,{style:f=>{const n=f.properties.name,on=alvo.includes(n),f1=n===foco;return{color:on?'#b8420a':'#a9b0bb',weight:f1?2.5:on?1.5:.6,fillColor:f1?'#e8590c':on?'#f7965e':'#f1f2f4',fillOpacity:f1?.75:on?.6:.6}},
+    const lay=L.geoJSON(GEO,{style:f=>{const n=f.properties.name,on=alvo.includes(n),f1=n===foco;const fill=gr&&on?(gr[n]?COR_G[gr[n]]:'#fde3d1'):f1?'#e8590c':on?'#f7965e':'#f1f2f4';return{color:on?'#b8420a':'#a9b0bb',weight:f1?2.5:on?1.5:.6,fillColor:fill,fillOpacity:on||f1?.8:.6}},
       onEachFeature:(f,l)=>{l.bindTooltip(f.properties.name,{sticky:true});if(!foco&&alvo.includes(f.properties.name))l.on('click',()=>{S.mun=f.properties.name;salvar();desenhar()})}}).addTo(m);
     let b=null;lay.eachLayer(l=>{const n=l.feature.properties.name;if(foco?n===foco:alvo.includes(n))b=b?b.extend(l.getBounds()):l.getBounds()});
     m.fitBounds(b||lay.getBounds(),{padding:[12,12],maxZoom:foco?11:9});
   });
 }
+
+/* ---------------- fontes externas: Boletim de Campo e alertas ---------------- */
+const BC={url:'https://script.google.com/macros/s/AKfycbxox6MSPYiMC3fGKv_7HWF0bZO-G1hkg7CRP10dSKO282K13sKuA8HY8LL3hgKt5-Hq/exec',cod:'EGUE9XWF'};
+let DBC={municipios:[],ocorrencias:[],missoes:[]},bcOk=false;
+async function buscarBC(){
+  if(API&&!new URLSearchParams(location.search).get('bc'))return; // em teste local não busca a planilha real
+  try{const u=new URLSearchParams(location.search).get('bc')||BC.url;const j=await fetch(u+'?t='+BC.cod+'&_='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j.ok){DBC=j;bcOk=true;cacheMun={};desenhar()}}catch(_){}
+}
+setInterval(()=>{if(!document.hidden)buscarBC()},120000);
+// classificação das ocorrências escritas no boletim (mesma regra do Boletim de Campo)
+const TIPOS_OC=[[/desliza/,'Deslizamento'],[/isolad|isolamento/,'Isolamento'],[/(rua|via|estrada|pista|ponte|rodovia)\b[^.]{0,25}(cedeu|cedimento|rompeu|interditad|bloquead|obstru)|cedimento|interdicao de (rua|via|estrada)/,'Via interditada'],[/desab(ou|amento)/,'Desabamento'],[/destelha/,'Destelhamento'],[/inunda|transbord/,'Inundação'],[/enxurrad/,'Enxurrada'],[/(casa|resid|imove|moradia)[^.]{0,30}(interdit|danific|atingid|destru)|interdi[cç]/,'Imóvel danificado ou interditado'],[/alagad|alagament|entrada de agua/,'Alagamento'],[/(queda|caiu|cairam)[^.]{0,15}arvore|arvore[^.]{0,15}(caiu|queda)/,'Queda de árvore'],[/(sem|falta de)[^.]{0,8}(energia|luz)|energia eletrica/,'Falta de energia']];
+const tipoOc=t=>{const n=norm(t);const x=TIPOS_OC.find(([re])=>re.test(n));return x?x[1]:'Outros'};
+const dataDia=v=>{const s=String(v||'');const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:(dt(v)?isoDia(dt(v)):'')};
+const isoDia=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+// boletins do Boletim de Campo daquele município dentro do período do evento
+function boletinsBC(ev,m){
+  const i=dt(ev.inicio),f=dt(ev.fim)||new Date();if(!i)return null;
+  const d0=new Date(i);d0.setDate(d0.getDate()-1);const a=isoDia(d0),b=isoDia(f);
+  const rows=(DBC.municipios||[]).filter(u=>u.municipio===m&&dataDia(u.data)>=a&&dataDia(u.data)<=b);
+  if(!rows.length)return null;
+  const mis=id=>(DBC.missoes||[]).find(x=>x.missao_id===id)||{};
+  rows.sort((x,y)=>(dt(x.recebido_em)||0)-(dt(y.recebido_em)||0));
+  const u=rows[rows.length-1],mm=mis(u.missao_id);
+  const ocs=(DBC.ocorrencias||[]).filter(o=>rows.some(r=>r.mun_id===o.mun_id)).map(o=>({descricao:o.descricao,tipo:o.tipo||tipoOc(o.descricao),status:o.status}));
+  const missoes=[...new Set(rows.map(r=>r.missao_id))].map(mis);
+  const textos=missoes.map(x=>(x.boletim||'')+' '+(x.situacao_atual||''));
+  const n=k=>u[k]===''||u[k]===undefined||u[k]===null?'':Number(u[k]);
+  return{u,missao:mm,ocs,textos,nMob:missoes.filter(x=>x.tipo!=='Informe'&&!/^I-/.test(x.missao_id||'')).length,nInf:missoes.length,
+    f:{desalojados:n('desalojados'),desabrigados:n('desabrigados'),afetados:n('afetados'),obitos:n('obitos'),feridos:n('feridos'),desaparecidos:n('desaparecidos')},
+    se:u.se||'',ajuda:u.ajuda||'',t:dt(u.recebido_em)||dt(u.data),hora:mm.hora_atualizacao||''};
+}
+// alertas da planilha da FSCDEC (aba ALERTAS-MENSAGENS), lidos pelo Apps Script
+const NOMES_REG=Object.entries(REDECS).map(([r,[n]])=>[+r,n]).sort((a,b)=>b[1].length-a[1].length);
+let cacheAl=null;
+function alertas(){
+  if(cacheAl&&cacheAl.src===D.alertas)return cacheAl.lista;
+  const lista=(D.alertas||[]).map(a=>{
+    const msg=String(a.mensagem||''),U=norm(msg);
+    if(/simulado/.test(U))return null;
+    let tipo='',grau=0;
+    if(/cell ?broadcast|defesa civil alerta/.test(U)){tipo='Cell Broadcast';grau=3}
+    else if(/toque de|sirene/.test(U)){if(/desligad/.test(U)&&!/toque de (aviso|alarme|evacua)/.test(U.replace(/sirenes desligadas/g,'')))return null;tipo='Sirenes';grau=2}
+    else if(/idap|mensagem sms|\bsms\b/.test(U)){tipo='SMS (IDAP)';grau=/inundac|categoria do evento: inund/.test(U)?2:1}
+    else return null;
+    const muns=new Set();
+    TODOS.forEach(n=>{if(n==='Rio de Janeiro'){if(/municipio:\s*rio de janeiro|^rio de janeiro\s*:/m.test(U))muns.add(n);return}
+      if(new RegExp('(^|[^a-z])'+norm(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(U))muns.add(n)});
+    let regional=false;
+    if(!muns.size){
+      if(/municipios[^.]{0,40}do estado/.test(U)){TODOS.forEach(n=>muns.add(n));regional=true}
+      else{const m=U.match(/regi(ao|oes)\s+([^.\n]*)/);if(m){let s=m[2];NOMES_REG.forEach(([r,n])=>{const re=new RegExp('(^|[^a-z])'+norm(n)+'(?![a-z]|\\s*i)');if(re.test(s)){REDECS[r][1].forEach(x=>muns.add(x));s=s.replace(re,' ');regional=true}})}}
+    }
+    const t=dt(a.data)||null;
+    const linhas=msg.split('\n').map(l=>l.replace(/^[\s_*\-–•]+|[_*]+$/g,'').trim()).filter(Boolean);
+    const tit=(linhas.find(l=>/alerta|toque|envio/i.test(l)&&!/^sedec|^cemaden/i.test(l))||tipo).slice(0,90);
+    const sms=(msg.match(/Mensagem( SMS)?:\s*\n?\s*([^\n]+)/i)||[])[2]||'';
+    const vig=(msg.match(/Vig[eê]ncia:\s*([^\n]+)/i)||[])[1]||'';
+    return{t,tipo,grau,muns:[...muns],regional,titulo:tit,sms,vig,msg};
+  }).filter(x=>x&&x.t);
+  cacheAl={src:D.alertas,lista};return lista;
+}
+function alertasDe(ev,m){const i=dt(ev.inicio),f=dt(ev.fim)||new Date();if(!i)return[];const i0=new Date(+i-12*3600e3);return alertas().filter(a=>a.muns.includes(m)&&a.t>=i0&&a.t<=f).sort((a,b)=>b.t-a.t)}
+
+/* ---------------- Matriz ICR (PLANCON Chuvas Intensas 2026/2027) ---------------- */
+const CRIT=['Chuva e vento','Alagamento e inundação','Queda de árvore e destelhamento','Movimento de massa','Mobilidade','Energia e serviços essenciais','Alerta e alarme','Danos materiais','Demanda operacional','Danos humanos'];
+let cacheMun={};
+function dadosMun(ev,m,L){
+  const k=ev.evento_id+'|'+m+'|'+L.length+'|'+(D.alertas||[]).length+'|'+bcOk;if(cacheMun[k])return cacheMun[k];
+  const r=resumoMun(L,m),bc=boletinsBC(ev,m),al=alertasDe(ev,m);
+  return cacheMun[k]={r,bc,al,icr:icrMun(r,bc,al)};
+}
+function icrMun(r,bc,al){
+  const lv=Array(10).fill(0),why=Array(10).fill('');const S=(i,g,w)=>{if(g>lv[i]){lv[i]=g;why[i]=w}};
+  // contagens por tipo: SISGEO (CESTAD) + ocorrências dos boletins
+  const tp={};const sis=r.sis?((r.sis.extra||{}).por_tipo||{}):{};
+  const mapa={'Alagamento':'Alagamento','Inundação':'Inundação','Enxurrada':'Enxurrada','Deslizamento':'Deslizamento','Queda de árvore':'Queda de árvore','Destelhamento':'Destelhamento','Desabamento':'Desabamento','Desabamento ou destelhamento':'Destelhamento','Vias interditadas':'Via interditada','Imóveis danificados ou interditados':'Imóvel danificado ou interditado'};
+  Object.entries(sis).forEach(([k,v])=>{const t=mapa[k]||k;tp[t]=Math.max(tp[t]||0,+v||0)});
+  const tpB={};(bc?bc.ocs:[]).forEach(o=>{tpB[o.tipo]=(tpB[o.tipo]||0)+1});Object.entries(tpB).forEach(([t,v])=>{tp[t]=Math.max(tp[t]||0,v)});
+  const ex=r.bol?r.bol.extra||{}:{};
+  if(+ex.vias)tp['Via interditada']=Math.max(tp['Via interditada']||0,+ex.vias);
+  if(+ex.imoveis)tp['Imóvel danificado ou interditado']=Math.max(tp['Imóvel danificado ou interditado']||0,+ex.imoveis);
+  const T=norm([...r.l.filter(l=>['situacao','nota','boletim','sisgeo','energia','resposta'].includes(l.tipo)).map(l=>l.texto),...(bc?bc.textos:[]),...(bc?bc.ocs.map(o=>o.descricao):[])].join(' . '));
+  // C1 chuva
+  r.chuva.forEach(l=>{const v=+l.valor;if(!isNaN(v))S(0,v>=60?3:v>=40?2:v>=20?1:0,fmt(v)+' mm/h');const a=+((l.extra||{}).acum24);if(!isNaN(a))S(0,a>=180?3:a>=120?2:a>=60?1:0,fmt(a)+' mm em 24 h')});
+  if(/granizo|vento forte|vendaval|rajada/.test(T))S(0,2,'granizo ou vento forte');if(/vento muito forte|tornado|microexplosao/.test(T))S(0,3,'vento muito forte');
+  // C2 alagamento, inundação
+  if(tp['Alagamento'])S(1,1,tp['Alagamento']+' alagamento(s)');
+  if((tp['Alagamento']||0)>=3||/alagamentos? extens|diversas (ruas|vias|areas)[^.]{0,20}alagad/.test(T))S(1,2,'alagamento extenso');
+  Object.entries(r.rios).forEach(([n,s])=>{const u=s[s.length-1],e=u.extra||{};if(e.cota_transb!==''&&e.cota_transb!==undefined&&+u.valor>=+e.cota_transb)S(1,2,n+' na cota de transbordamento')});
+  if(tp['Inundação']||tp['Enxurrada'])S(1,3,'inundação ou enxurrada');
+  // C3 árvores, destelhamento
+  if(tp['Queda de árvore']||tp['Destelhamento'])S(2,1,'queda de árvore ou destelhamento');
+  if(/arvore[^.]{0,30}grande porte|grande porte[^.]{0,30}arvore/.test(T))S(2,2,'árvore de grande porte');
+  if(/(quedas? de arvores|arvores)[^.]{0,20}generaliz|diversas arvores|varias arvores/.test(T))S(2,3,'quedas de árvores generalizadas');
+  // C4 movimento de massa
+  if(tp['Deslizamento'])S(3,1,tp['Deslizamento']+' deslizamento(s)');
+  if((tp['Deslizamento']||0)>=2||/(medio|grande) porte|rolamento|bloco de pedra|matacao/.test(T))S(3,2,'deslizamentos de médio ou grande porte, ou vários');
+  if(tp['Deslizamento']&&tp['Desabamento']||/deslizamentos? generaliz|desliz[^.]{0,60}(desab|destrui)/.test(T))S(3,3,'movimento de massa com desabamento');
+  // C5 mobilidade
+  if(tp['Via interditada']||tp['Isolamento'])S(4,1,(tp['Via interditada']||0)+' via(s) interditada(s)'+(tp['Isolamento']?' e isolamento':''));
+  if(/arterial|via expressa|transporte publico|onibus|trem|barca/.test(T))S(4,2,'via arterial ou transporte público afetado');
+  if(/rodovia|\b(rj|br)[- ]?\d{2,3}\b/.test(T)&&/interdit|bloque|fechad|ced/.test(T))S(4,3,'rodovia estadual ou federal interditada');
+  // C6 energia
+  const ue=r.energia.length?+r.energia[r.energia.length-1].valor:0,pico=Math.max(0,...r.energia.map(l=>+l.valor||0));
+  if(pico>0||tp['Falta de energia']||/sem energia|sem luz|falta de energia|queda de poste|falta d.?agua/.test(T))S(5,1,pico?fmt(pico)+' unidades sem energia (pico)':'falta de energia pontual');
+  if(/(escola|unidade de saude|posto de saude|hospital|upa)[^.]{0,40}(sem energia|sem luz)|(sem energia|falta de energia|sem luz)[^.]{0,40}(diversas|varias|escola|saude|hospital)/.test(T))S(5,2,'energia em diversas áreas ou em escola/saúde');
+  if(/larga escala|varios bairros|todo o municipio|todo o distrito|blecaute|apagao/.test(T))S(5,3,'falta de energia em larga escala');
+  // C7 alerta e alarme
+  al.forEach(a=>S(6,a.grau,a.tipo+' '+dmhm(a.t)+(a.regional?' (regional)':'')));
+  if(/\bsms\b/.test(T))S(6,1,'SMS citado no boletim');if(/sirene/.test(T))S(6,2,'sirene citada no boletim');if(/cell ?broadcast/.test(T))S(6,3,'cell broadcast citado no boletim');
+  // C8 danos materiais
+  const nOc=Object.values(tp).reduce((s,v)=>s+v,0);
+  if(nOc||/vistoria/.test(T))S(7,1,'vistorias ou danos materiais');
+  if(tp['Imóvel danificado ou interditado']||tp['Desabamento']||/(casa|resid|imove|moradia)[^.]{0,40}(danific|atingid|interdit|destru|desab|invadid|entrada de agua)/.test(T))S(7,2,(tp['Imóvel danificado ou interditado']||'')+' imóvel(is) danificado(s) ou interditado(s)');
+  if(/(ponte|bueiro|galeria|escola|posto de saude|unidade de saude|hospital|predio publico|adutora|rede de agua)[^.]{0,30}(danific|destru|rompeu|rompiment|cedeu|cedimento|colaps|desab)|rompimento de (galeria|adutora|ponte)/.test(T))S(7,3,'dano em infraestrutura pública');
+  // C9 demanda operacional
+  const nMob=bc?bc.nMob:0,nResp=r.resp.length,nImp=r.imp.length;
+  if(nMob||nResp)S(8,1,(nMob?'mobilização da REDEC':'')+(nMob&&nResp?' e ':'')+(nResp?nResp+' resposta(s) registrada(s)':''));
+  if(nMob>=2||nResp>=3||nImp)S(8,2,nImp?'repercussão na imprensa ou redes sociais':'demanda operacional alta');
+  if(/gabinete de crise/.test(T))S(8,3,'gabinete de crise');
+  // C10 danos humanos
+  const f={desalojados:0,desabrigados:0,feridos:0,obitos:0};
+  [ex,bc?bc.f:{}].forEach(o=>Object.keys(f).forEach(k=>{const v=+o[k];if(!isNaN(v))f[k]=Math.max(f[k],v)}));
+  if(f.desalojados>0)S(9,1,f.desalojados+' desalojado(s)');if(f.desabrigados>0||f.feridos>0||/resgat/.test(T))S(9,2,'desabrigados, feridos ou resgatados');if(f.obitos>0)S(9,3,f.obitos+' óbito(s)');
+  const cont=[1,2,3].map(g=>lv.filter(x=>x>=g).length);
+  const seTxt=norm(ex.se||(bc?bc.se:'')||''),seG3=!!seTxt&&!/^nao|avalia|informad/.test(seTxt)&&/sim|decret|nivel|ecp|calamidade/.test(seTxt);
+  const grau=cont[2]>=5||seG3?3:cont[1]>=5?2:cont[0]>=5?1:0;
+  return{lv,why,cont,grau,seG3,f};
+}
+function indicadorNR(graus){const c=[1,2,3].map(g=>graus.filter(x=>x>=g).length);let nr=1;if(c[0]>=5||c[1]>=1)nr=2;if(c[0]>=15||c[1]>=3||c[2]>=1)nr=3;if(c[0]>=30||c[1]>=6||c[2]>=3)nr=4;if(c[0]>=60||c[1]>=12||c[2]>=9)nr=5;return nr}
+const COR_G=['#f1f2f4','#fbc4a0','#e8590c','#7a2c07'];
+const seloG=(g,grande)=>`<span class="selo-g g${g}${grande?' gg':''}" title="${g?'Grau '+g:'Sem enquadramento (menos de 5 critérios)'}">${g?'G'+g:'—'}</span>`;
+function cardICR(i){
+  return`<section class="card l12"><h2>📊 Grau de impacto · Matriz ICR <span class="fonte">PLANCON Chuvas Intensas 2026/2027</span></h2>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${seloG(i.grau,true)}<div class="sub">${i.grau?'Grau '+i.grau+' – '+['','moderado','alto','muito alto'][i.grau]:'Sem enquadramento'}${i.seG3?' · <b>SE ou ECP decretada</b>':''}<br>Critérios por grau: G1 ${i.cont[0]} · G2 ${i.cont[1]} · G3 ${i.cont[2]} <span class="dica">(o município entra no grau em que atinge pelo menos 5 critérios)</span></div></div>
+    <div class="crits">${CRIT.map((c,k)=>`<div class="crit g${i.lv[k]}" title="${esc(i.why[k]||'não atingido')}"><b>C${k+1}${i.lv[k]?' · '+i.lv[k]:''}</b><span>${esc(c)}</span><small>${esc(i.why[k]||'—')}</small></div>`).join('')}</div></section>`;
+}
+
+/* ---------------- colar o texto da IA: lê o bloco #DADOS ---------------- */
+const CH_COLAR=[[/^munic/,'mun'],[/^data$/,'data'],[/^(hora|horario)/,'hora'],[/^rio$|^nome do rio/,'rio'],[/^nivel/,'nivel'],[/^cota de alerta/,'cota_alerta'],[/^cota de transb/,'cota_transb'],[/^estac|^pluviometro/,'estacao'],
+  [/^chuva.*(24|acumul)|^acumulad/,'acum24'],[/^chuva/,'chuva'],[/unidades.*sem energia|^ucs?\b|sem energia/,'ucs'],
+  [/^alagament/,'s:Alagamento'],[/^inundac/,'s:Inundação'],[/^enxurrad/,'s:Enxurrada'],[/^deslizament|^movimento de massa/,'s:Deslizamento'],[/^queda.*arvore|^arvore/,'s:Queda de árvore'],[/^destelhament|^desabament/,'s:Desabamento ou destelhamento'],[/^vias? interditad|^interdic.*via/,'vias'],[/^imove/,'imoveis'],[/^outr/,'s:Outros'],[/^total.*(ocorr|sisgeo)/,'s_total'],
+  [/^resposta|^ajuda humanitaria:|^deslocamento|^recurso|^material/,'resp'],
+  [/^desalojad/,'desalojados'],[/^desabrigad/,'desabrigados'],[/^afetad/,'afetados'],[/^obito/,'obitos'],[/^ferid/,'feridos'],[/^desaparecid/,'desaparecidos'],
+  [/^(se|situacao de emergencia)\b/,'se'],[/^ajuda/,'ajuda'],[/^situacao/,'situacao'],[/^(link|imprensa|rede social|reportagem|materia)/,'link'],[/^(observ|obs)/,'obs']];
+const vazioC=v=>/^\s*(nao informad[oa]|n\/?i|n\/a|-+|\[?confirmar\]?|sem informac[aã]o)\s*\.?\s*$/i.test(norm(v));
+const numC=v=>{const n=norm(v);if(/^(nao|sem|nenhum|zero)\b/.test(n))return 0;const m=String(v).replace(/\./g,'').replace(',','.').match(/-?\d+(\.\d+)?/);return m?+m[0]:''};
+const numDec=v=>{const n=norm(v);if(/^(nao|sem|nenhum|zero)\b/.test(n))return 0;const m=String(v).replace(',','.').match(/-?\d+(\.\d+)?/);return m?+m[0]:''};
+function munOf(v){const n=norm(v);return TODOS.find(m=>norm(m)===n.trim())||TODOS.slice().sort((a,b)=>b.length-a.length).find(m=>new RegExp('(^|[^a-z])'+norm(m)+'([^a-z]|$)').test(n))||''}
+function lerColado(txt){
+  const t=String(txt||'').replace(/\r/g,'').replace(/\*\*?([^*\n]+?)\*\*?/g,'$1').replace(/^```.*$/gm,'');
+  const L=t.split('\n');const iD=L.findIndex(l=>/^\W*#?\s*dados\b/i.test(l));const linhas=iD>=0?L.slice(iD+1):L;
+  const grupos=[];let g=null,dataG='';
+  linhas.forEach(l=>{const kv=l.replace(/^[^\p{L}\p{N}]+/u,'').match(/^([^:]{2,60}):\s*(.*)$/);if(!kv)return;
+    const lab=norm(kv[1]).trim(),v=kv[2].trim().replace(/[.;]\s*$/,'');const k=(CH_COLAR.find(([re])=>re.test(lab))||[])[1];if(!k)return;
+    if(k==='mun'){g={mun:munOf(v),munTxt:v,kv:{},resp:[],link:[]};grupos.push(g);return}
+    if(k==='data'){dataG=v;if(g)g.kv.data=v;return}
+    if(!g){g={mun:'',munTxt:'',kv:{},resp:[],link:[]};grupos.push(g)}
+    if(!v||vazioC(v))return;
+    if(k==='resp')g.resp.push({cat:/ajuda/.test(lab)?'Ajuda humanitária':/desloc/.test(lab)?'Deslocamento de equipe':/recurso/.test(lab)?'Recurso financeiro':/material/.test(lab)?'Material ou equipamento':'',v});
+    else if(k==='link')g.link.push(v);else g.kv[k]=v;
+  });
+  const itens=[];
+  grupos.forEach(g=>{
+    const K=g.kv,d=K.data||dataG;let quando=new Date();
+    const dd=String(d||'').match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/),hh=String(K.hora||'').match(/(\d{1,2})\s*[h:]\s*(\d{2})?/);
+    if(dd)quando=new Date(dd[3]?(dd[3].length===2?'20'+dd[3]:+dd[3]):quando.getFullYear(),+dd[2]-1,+dd[1],quando.getHours(),quando.getMinutes());
+    if(hh)quando.setHours(+hh[1],+(hh[2]||0),0,0);
+    const base={municipio:g.mun,munTxt:g.munTxt,hora:isoLocal(quando)};
+    if(K.nivel!==undefined)itens.push({...base,tipo:'rio',valor:numDec(K.nivel),unidade:'m',extra:{rio:K.rio||'',cota_alerta:numDec(K.cota_alerta||''),cota_transb:numDec(K.cota_transb||''),estacao:K.estacao||''}});
+    if(K.chuva!==undefined||K.acum24!==undefined)itens.push({...base,tipo:'chuva',valor:numDec(K.chuva||''),unidade:'mm/h',extra:{acum24:numDec(K.acum24||''),estacao:K.estacao||''}});
+    if(K.ucs!==undefined)itens.push({...base,tipo:'energia',valor:numC(K.ucs),unidade:'UC',texto:K.obs||''});
+    const pt={};Object.keys(K).filter(k=>k.startsWith('s:')).forEach(k=>{const v=numC(K[k]);if(v!=='')pt[k.slice(2)]=v});
+    const temBol=['desalojados','desabrigados','afetados','obitos','feridos','desaparecidos','se','ajuda'].some(k=>K[k]!==undefined);
+    if(Object.keys(pt).length||(!temBol&&(K.vias!==undefined||K.imoveis!==undefined))){if(K.vias!==undefined)pt['Vias interditadas']=numC(K.vias);if(K.imoveis!==undefined)pt['Imóveis danificados ou interditados']=numC(K.imoveis);
+      const tot=K.s_total!==undefined?numC(K.s_total):Object.entries(pt).filter(([k])=>!/^Vias|^Imóveis/.test(k)).reduce((s,[,v])=>s+(+v||0),0);itens.push({...base,tipo:'sisgeo',valor:tot,extra:{por_tipo:pt},texto:temBol?'':(K.obs||'')})}
+    if(temBol){const e={};['desalojados','desabrigados','afetados','obitos','feridos','desaparecidos'].forEach(k=>{if(K[k]!==undefined)e[k]=numC(K[k])});if(K.vias!==undefined)e.vias=numC(K.vias);if(K.imoveis!==undefined)e.imoveis=numC(K.imoveis);
+      if(K.se)e.se=/nivel\s*(ii|2)/.test(norm(K.se))?'Sim – SE Nível II':/nivel\s*(i|1)\b/.test(norm(K.se))?'Sim – SE Nível I':/^sim|decret/.test(norm(K.se))?'Sim':/avalia|analis/.test(norm(K.se))?'Em avaliação':/^nao/.test(norm(K.se))?'Não':K.se;
+      if(K.ajuda)e.ajuda=/^sim/.test(norm(K.ajuda))?'Sim':/^nao/.test(norm(K.ajuda))?'Não':/avalia|analis/.test(norm(K.ajuda))?'Em avaliação':K.ajuda;
+      itens.push({...base,tipo:'boletim',extra:e,texto:''})}
+    if(K.situacao)itens.push({...base,tipo:'situacao',texto:K.situacao});
+    g.resp.forEach(x=>{const p=x.v.split(/\s*[;|]\s*/);const cat=x.cat||CAT_RESP.find(c=>norm(p[0]).includes(norm(c).split(' ')[0]))||'Outro';const rest=x.cat?p:p.slice(1);
+      const st=ST_RESP.find(s=>rest.some(q=>norm(q).startsWith(norm(s).split(' ')[0])))||'Solicitado';const resto=rest.filter(q=>!ST_RESP.some(s=>norm(q).startsWith(norm(s).split(' ')[0])));
+      itens.push({...base,tipo:'resposta',texto:resto[0]||x.v,extra:{categoria:cat,status:st,quantidade:resto.slice(1).join(' · ')}})});
+    g.link.forEach(v=>{const p=v.split(/\s*\|\s*/);const url=(p.find(q=>/^https?:\/\/|www\./i.test(q))||'').trim();itens.push({...base,tipo:'imprensa',texto:p.find(q=>q!==url&&q)||'',extra:{url,veiculo:p.filter(q=>q!==url)[1]||''}})});
+  });
+  return itens;
+}
+const PROMPT_BASE=`Você vai me ajudar a registrar informações de um evento (chuvas intensas, por exemplo) no Painel de Situação da Defesa Civil do Estado do Rio de Janeiro (SEDEC-RJ). Eu vou ditar ou colar informações soltas. A cada mensagem, responda só com o bloco abaixo, atualizado, dentro de um bloco de código, e fora dele, em uma linha, o que faltou.
+
+Regras:
+- Não invente nada. O que eu não disser fica "Não informado".
+- Números só com algarismos. Horário como 14:30. Data dd/mm/aaaa.
+- Se houver mais de um município, repita o bloco inteiro para cada um, cada um começando pela linha MUNICÍPIO.
+- Corrija erros de ditado em nomes de municípios, rios e bairros.
+`;
+const PROMPTS={
+CEMADEN:PROMPT_BASE+`
+#DADOS
+MUNICÍPIO:
+DATA:
+HORA:
+RIO:
+NÍVEL (m):
+COTA DE ALERTA (m):
+COTA DE TRANSBORDAMENTO (m):
+ESTAÇÃO:
+CHUVA NA ÚLTIMA HORA (mm):
+CHUVA ACUMULADA EM 24 H (mm):
+OBSERVAÇÃO:`,
+CGREE:PROMPT_BASE+`
+#DADOS
+MUNICÍPIO:
+DATA:
+HORA:
+UNIDADES CONSUMIDORAS SEM ENERGIA:
+OBSERVAÇÃO: (bairros, causa, previsão de restabelecimento)`,
+CESTAD:PROMPT_BASE+`
+Nas ocorrências, informe o TOTAL ACUMULADO de cada tipo até agora (não só as novas).
+Para cada ação de resposta, escreva uma linha RESPOSTA no formato: tipo; situação; o que foi; quantidade
+(tipo: Ajuda humanitária, Deslocamento de equipe, Recurso financeiro, Material ou equipamento; situação: Solicitado, Autorizado, Em deslocamento, Entregue).
+
+#DADOS
+MUNICÍPIO:
+DATA:
+HORA:
+ALAGAMENTO:
+INUNDAÇÃO:
+ENXURRADA:
+DESLIZAMENTO:
+QUEDA DE ÁRVORE:
+DESTELHAMENTO OU DESABAMENTO:
+VIAS INTERDITADAS:
+IMÓVEIS DANIFICADOS OU INTERDITADOS:
+OUTROS:
+RESPOSTA:
+OBSERVAÇÃO:`,
+REDEC:PROMPT_BASE+`
+(Os boletins enviados pelo Boletim de Campo já aparecem no painel sozinhos. Use este só para complementar.)
+
+#DADOS
+MUNICÍPIO:
+DATA:
+HORA:
+DESALOJADOS:
+DESABRIGADOS:
+AFETADOS:
+ÓBITOS:
+FERIDOS:
+DESAPARECIDOS:
+VIAS INTERDITADAS:
+IMÓVEIS DANIFICADOS OU INTERDITADOS:
+SE: Não / Sim – Nível I / Sim – Nível II / Em avaliação
+AJUDA HUMANITÁRIA: Sim / Não / Em avaliação
+SITUAÇÃO: (uma frase sobre a situação agora)`
+};
+PROMPTS.ADMIN=PROMPTS.CESTAD;
+const LINK_PROMPT=`
+
+Se houver matérias de imprensa ou postagens em redes sociais sobre o evento, acrescente uma linha para cada uma no formato:
+LINK: endereço | título | fonte`;
 
 /* ---------------- desenho ---------------- */
 function estado(){
@@ -299,8 +571,9 @@ function estado(){
 function desenhar(){
   estado();
   const ab=abertos();
-  if(S.ev!=='estado'&&(!S.ev||!D.eventos.find(e=>e.evento_id===S.ev)))S.ev=inicial&&ab[0]?ab[0].evento_id:'estado';
-  if(carregado)inicial=false;
+  const achou=D.eventos.find(e=>e.evento_id===S.ev);
+  if(carregado&&inicial){inicial=false;if(ab[0]&&(S.ev==='estado'||!achou))S.ev=ab[0].evento_id}
+  if(S.ev!=='estado'&&!D.eventos.find(e=>e.evento_id===S.ev))S.ev=ab[0]&&carregado?ab[0].evento_id:'estado';
   const ev=S.ev==='estado'?null:eventoAtual();
   $('sub').textContent=ev?ev.nome:'Defesa Civil RJ · acompanhamento de eventos';
   let h=`<div class="barra"><button class="chip" data-ev="estado" aria-pressed="${S.ev==='estado'}">🗺️ Visão estadual</button>${ab.map(e=>`<button class="chip" data-ev="${esc(e.evento_id)}" aria-pressed="${e.evento_id===S.ev}">${esc(e.nome)} <small>${munsDo(e.evento_id).length} mun.</small></button>`).join('')}
@@ -333,9 +606,9 @@ function eventosFiltrados(){
 }
 function visaoEstadual(){
   const evs=eventosFiltrados(),pares=[];
-  evs.forEach(ev=>{const L=lancs(ev.evento_id);munsDo(ev.evento_id).forEach(m=>{if(S.f.redec&&MUN_REDEC[m.municipio]!=S.f.redec)return;if(S.f.mun&&m.municipio!==S.f.mun)return;pares.push({ev,m:m.municipio,r:resumoMun(L,m.municipio)})})});
-  const porMun={};pares.forEach(p=>{const x=porMun[p.m]||(porMun[p.m]={eventos:new Set(),sis:0,desal:0,pico:0,ult:null,alerta:false});x.eventos.add(p.ev.evento_id);
-    if(p.r.sis)x.sis+=+p.r.sis.valor||0;if(p.r.bol){const e=p.r.bol.extra||{};x.desal+=(+e.desalojados||0)+(+e.desabrigados||0)}
+  evs.forEach(ev=>{const L=lancs(ev.evento_id);munsDo(ev.evento_id).forEach(m=>{if(S.f.redec&&MUN_REDEC[m.municipio]!=S.f.redec)return;if(S.f.mun&&m.municipio!==S.f.mun)return;const d=dadosMun(ev,m.municipio,L);pares.push({ev,m:m.municipio,r:d.r,d})})});
+  const porMun={};pares.forEach(p=>{const x=porMun[p.m]||(porMun[p.m]={eventos:new Set(),sis:0,desal:0,pico:0,ult:null,alerta:false,grau:0});x.grau=Math.max(x.grau,p.d.icr.grau);x.eventos.add(p.ev.evento_id);
+    if(p.r.sis)x.sis+=+p.r.sis.valor||0;x.desal+=(+p.d.icr.f.desalojados||0)+(+p.d.icr.f.desabrigados||0);
     p.r.energia.forEach(l=>{x.pico=Math.max(x.pico,+l.valor||0)});const u=p.r.l.length?p.r.l[p.r.l.length-1]._t:dt(p.ev.inicio);if(!x.ult||u>x.ult)x.ult=u;if(p.r.alerta&&p.ev.status!=='Concluído')x.alerta=true});
   const mus=Object.keys(porMun),soma=k=>mus.reduce((s,m)=>s+porMun[m][k],0);
   const cont={};mus.forEach(m=>cont[m]=porMun[m].eventos.size);
@@ -356,7 +629,7 @@ function visaoEstadual(){
     <div class="kpi"><span>Desalojados + desabrigados</span><b>${fmt(soma('desal'))}</b><small>último boletim de cada evento</small></div></div>`;
   h+=`<div class="grade"><section class="card l6"><h2>Mapa do período <span class="fonte">cor = nº de eventos</span></h2><div class="mapa" style="height:420px" data-cont='${esc(JSON.stringify(cont))}'></div><div class="dica">Toque num município para filtrar; toque de novo para tirar o filtro.</div></section>
     <section class="card l6"><h2>Eventos do período</h2>${evs.length?`<div class="tabela"><table><thead><tr><th>Evento</th><th>Período</th><th>Municípios</th></tr></thead><tbody>${evs.map(e=>{const ms=munsDo(e.evento_id).map(m=>m.municipio);return`<tr class="clic" data-ev="${esc(e.evento_id)}"><td>${e.status!=='Concluído'?'<span class="st Solicitado">ao vivo</span> ':''}<b>${esc(e.nome)}</b><div class="q dica" style="margin:0">${esc(D.participacoes.filter(p=>p.evento_id===e.evento_id).map(p=>p.ente).join(' · '))}</div></td><td style="white-space:nowrap">${esc(dmhm(dt(e.inicio)))}<br>${e.status==='Concluído'?esc(dmhm(dt(e.fim))):'em andamento'}</td><td>${esc(ms.slice(0,6).join(', '))}${ms.length>6?' e mais '+(ms.length-6):''}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum evento no período e filtros escolhidos.')}</section>
-    <section class="card l12"><h2>Municípios atingidos no período</h2>${mus.length?`<div class="tabela"><table><thead><tr><th>Município</th><th>REDEC</th><th>População</th><th>Eventos</th><th>SISGEO</th><th>Desal. + desab.</th><th>Pico sem energia</th><th>Última informação</th></tr></thead><tbody>${mus.sort((a,b)=>porMun[b].eventos.size-porMun[a].eventos.size||porMun[b].sis-porMun[a].sis).map(m=>{const x=porMun[m];return`<tr class="clic" data-fmun="${esc(m)}"><td>${x.alerta?'<span class="ponto" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--critico)" title="Rio acima da cota de alerta"></span> ':''}<b>${esc(m)}</b></td><td>${esc(MUN_REDEC[m])}</td><td>${fmt(POP[m])}</td><td>${x.eventos.size}</td><td>${fmt(x.sis)}</td><td>${fmt(x.desal)}</td><td>${fmt(x.pico)}</td><td>${esc(dmhm(x.ult))}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum município atingido no período.')}</section></div>`;
+    <section class="card l12"><h2>Municípios atingidos no período</h2>${mus.length?`<div class="tabela"><table><thead><tr><th>Município</th><th>Maior grau</th><th>REDEC</th><th>População</th><th>Eventos</th><th>SISGEO</th><th>Desal. + desab.</th><th>Pico sem energia</th><th>Última informação</th></tr></thead><tbody>${mus.sort((a,b)=>porMun[b].eventos.size-porMun[a].eventos.size||porMun[b].sis-porMun[a].sis).map(m=>{const x=porMun[m];return`<tr class="clic" data-fmun="${esc(m)}"><td>${x.alerta?'<span class="ponto" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--critico)" title="Rio acima da cota de alerta"></span> ':''}<b>${esc(m)}</b></td><td>${seloG(x.grau)}</td><td>${esc(MUN_REDEC[m])}</td><td>${fmt(POP[m])}</td><td>${x.eventos.size}</td><td>${fmt(x.sis)}</td><td>${fmt(x.desal)}</td><td>${fmt(x.pico)}</td><td>${esc(dmhm(x.ult))}</td></tr>`}).join('')}</tbody></table></div>`:cardVazio('Nenhum município atingido no período.')}</section></div>`;
   return h;
 }
 function cabEvento(ev,L){
@@ -374,38 +647,40 @@ function cabEvento(ev,L){
     </div></section>${conc?'<p class="aviso">Evento concluído. Os dados ficam só para consulta e relatório.</p>':''}`;
 }
 function visaoGeral(ev,ms,L){
-  const R=ms.map(m=>({m,r:resumoMun(L,m.municipio)}));
+  const R=ms.map(m=>{const d=dadosMun(ev,m.municipio,L);return{m,r:d.r,d}});
+  const graus=R.map(x=>x.d.icr.grau),gmax=Math.max(0,...graus),nr=indicadorNR(graus);
   const pop=ms.reduce((s,m)=>s+(POP[m.municipio]||0),0);
   const soma=f=>R.reduce((s,x)=>{const v=f(x.r);return s+(isNaN(v)?0:v)},0);
   const ucs=soma(r=>r.energia.length?+r.energia[r.energia.length-1].valor:0);
   const oco=soma(r=>r.sis?+r.sis.valor:0);
-  const desal=soma(r=>r.bol?(+((r.bol.extra||{}).desalojados)||0)+(+((r.bol.extra||{}).desabrigados)||0):0);
+  const desal=R.reduce((s,x)=>s+(+x.d.icr.f.desalojados||0)+(+x.d.icr.f.desabrigados||0),0);
   const alertas=R.filter(x=>x.r.alerta).length;
   let h=`<div class="kpis">
+    <div class="kpi"><span>Maior grau (ICR)</span><b>${seloG(gmax)}</b><small>NR indicado: <b>NR ${nr}</b> · ${graus.filter(g=>g).length} mun. enquadrado(s)</small></div>
     <div class="kpi"><span>Municípios</span><b>${ms.length}</b><small>${ms.filter(m=>m.status==='Encerrado').length} encerrado(s)</small></div>
     <div class="kpi"><span>População</span><b>${fmt(pop)}</b><small>IBGE, Censo 2022</small></div>
     <div class="kpi"><span>Rios em alerta</span><b>${alertas}</b><small>acima da cota de alerta</small></div>
     <div class="kpi"><span>Sem energia</span><b>${fmt(ucs)}</b><small>unidades consumidoras</small></div>
     <div class="kpi"><span>Ocorrências</span><b>${fmt(oco)}</b><small>SISGEO, último total</small></div>
-    <div class="kpi"><span>Desalojados + desabrigados</span><b>${fmt(desal)}</b><small>último boletim de cada REDEC</small></div></div>`;
-  h+=`<div class="grade"><section class="card l12"><h2>Municípios do evento</h2><div class="tabela"><table><thead><tr><th>Município</th><th>REDEC</th><th>População</th><th>Rio</th><th>Chuva</th><th>Sem energia</th><th>SISGEO</th><th>Desal. / desab.</th><th>Última informação</th></tr></thead><tbody>
-    ${R.map(({m,r})=>{const rio=Object.entries(r.rios).map(([n,s])=>{const u=s[s.length-1],t=tendencia(s,.02);return`${esc(n)}: <b>${fmt(u.valor)} m</b> ${t?`<span class="tend ${t.c}">${t.t.split(' ').slice(0,2).join(' ')}</span>`:''}`}).join('<br>')||'—';
+    <div class="kpi"><span>Desalojados + desabrigados</span><b>${fmt(desal)}</b><small>boletins das REDECs</small></div></div>`;
+  h+=`<div class="grade"><section class="card l12"><h2>Municípios do evento</h2><div class="tabela"><table><thead><tr><th>Município</th><th>Grau</th><th>REDEC</th><th>População</th><th>Rio</th><th>Chuva</th><th>Sem energia</th><th>SISGEO</th><th>Desal. / desab.</th><th>Última informação</th></tr></thead><tbody>
+    ${R.map(({m,r,d})=>{const rio=Object.entries(r.rios).map(([n,s])=>{const u=s[s.length-1],t=tendencia(s,.02);return`${esc(n)}: <b>${fmt(u.valor)} m</b> ${t?`<span class="tend ${t.c}">${t.t.split(' ').slice(0,2).join(' ')}</span>`:''}`}).join('<br>')||'—';
       const ch=r.chuva.length?r.chuva[r.chuva.length-1]:null,en=r.energia.length?r.energia[r.energia.length-1]:null,te=tendencia(r.energia,0),ex=r.bol?r.bol.extra||{}:{};
       const ult=r.l.length?r.l[r.l.length-1]._t:null;
-      return`<tr class="clic" data-mun="${esc(m.municipio)}"><td><b>${esc(m.municipio)}</b>${m.status==='Encerrado'?' <span class="dica">(encerrado)</span>':''}</td><td>${esc(MUN_REDEC[m.municipio]||'')}</td><td>${fmt(POP[m.municipio])}</td><td>${rio}</td>
+      return`<tr class="clic" data-mun="${esc(m.municipio)}"><td><b>${esc(m.municipio)}</b>${m.status==='Encerrado'?' <span class="dica">(encerrado)</span>':''}</td><td>${seloG(d.icr.grau)}</td><td>${esc(MUN_REDEC[m.municipio]||'')}</td><td>${fmt(POP[m.municipio])}</td><td>${rio}</td>
         <td>${ch?`<b>${fmt(ch.valor)}</b> mm/h${(ch.extra||{}).acum24!==undefined&&ch.extra.acum24!==''?' · '+fmt(ch.extra.acum24)+' mm/24h':''}`:'—'}</td>
         <td>${en?`<b>${fmt(en.valor)}</b> ${te?`<span class="tend ${te.c}">${te.t.split(' ').slice(0,2).join(' ')}</span>`:''}`:'—'}</td>
-        <td>${r.sis?'<b>'+fmt(r.sis.valor)+'</b>':'—'}</td><td>${r.bol?fmt(ex.desalojados)+' / '+fmt(ex.desabrigados):'—'}</td><td>${ult?esc(dmhm(ult)):'—'}</td></tr>`}).join('')}
+        <td>${r.sis?'<b>'+fmt(r.sis.valor)+'</b>':'—'}</td><td>${d.r.bol||d.bc?fmt(d.icr.f.desalojados)+' / '+fmt(d.icr.f.desabrigados):'—'}</td><td>${ult?esc(dmhm(ult)):'—'}</td></tr>`}).join('')}
     </tbody></table></div></section>
-    <section class="card l6"><h2>Onde está acontecendo</h2><div class="mapa" data-mapa='${esc(JSON.stringify(ms.map(m=>m.municipio)))}'></div><div class="dica">Toque num município colorido para abrir a aba dele.</div></section>
+    <section class="card l6"><h2>Onde está acontecendo <span class="fonte">cor = grau ICR</span></h2><div class="mapa" data-mapa='${esc(JSON.stringify(ms.map(m=>m.municipio)))}' data-graus='${esc(JSON.stringify(Object.fromEntries(R.map(x=>[x.m.municipio,x.d.icr.grau]))))}'></div><div class="dica">Toque num município do evento para abrir a aba dele.</div></section>
     <section class="card l6"><h2>Linha do tempo do evento</h2>${linhaTempo(L.slice().reverse().slice(0,40),true)}</section></div>`;
   return h;
 }
 function cardVazio(t){return`<div class="vazio">${t}</div>`}
 const fonteDe=(serie,ente)=>{const u=serie&&serie.length?serie[serie.length-1]:serie;return u&&u._t?`<span class="fonte">${esc(u.ente||ente)} · ${esc(dmhm(u._t))}${u.pend?' · ⏳':''}</span>`:`<span class="fonte">${esc(ente)}</span>`};
 function visaoMun(ev,m,L){
-  const r=resumoMun(L,m.municipio),nm=m.municipio;
-  let h='<div class="grade">';
+  const nm=m.municipio,DM=dadosMun(ev,nm,L),r=DM.r,bc=DM.bc,al=DM.al;
+  let h='<div class="grade">'+cardICR(DM.icr);
   h+=`<section class="card"><h2>🏙️ Município <span class="fonte">REDEC ${esc(MUN_REDEC[nm]||'')} – ${esc((REDECS[MUN_REDEC[nm]]||[''])[0])}</span></h2>
     <div class="grande">${fmt(POP[nm])} <small>habitantes (IBGE 2022)</small></div>
     <div class="mapa peq" data-mapa='${esc(JSON.stringify([nm]))}' data-foco="${esc(nm)}"></div>
@@ -429,9 +704,16 @@ function visaoMun(ev,m,L){
   h+=`<section class="card"><h2>📋 Ocorrências SISGEO ${fonteDe(sg,'CESTAD')}</h2>${sg?`<div class="grande">${fmt(sg.valor)} <small>ocorrências registradas</small></div>${Object.entries(pt).filter(([,v])=>+v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="sub" style="display:grid;grid-template-columns:1fr auto;gap:6px">${esc(k)}<b>${fmt(v)}</b></div><div style="height:6px;border-radius:3px;background:var(--grade)"><div style="height:6px;border-radius:3px;background:var(--acento);width:${v/mx*100}%"></div></div>`).join('')}${sg.texto?`<div class="sub">${esc(sg.texto)}</div>`:''}`:cardVazio('Aguardando o CESTAD informar as ocorrências do SISGEO.')}</section>`;
   // resposta
   h+=`<section class="card"><h2>🚚 Resposta e ajuda humanitária ${fonteDe(r.resp,'CESTAD')}</h2>${r.resp.length?`<ul class="lista">${r.resp.slice().reverse().map(x=>{const e=x.extra||{};return`<li><b>${esc(e.categoria||'Resposta')}</b><span class="st ${esc(String(e.status||'').split(' ')[0])}">${esc(e.status||'')}</span><br>${esc(x.texto)}${e.quantidade?' · <b>'+esc(e.quantidade)+'</b>':''}<div class="q">${esc(x.ente)} · ${esc(dmhm(x._t))}${x.pend?' · ⏳':''}</div></li>`}).join('')}</ul>`:cardVazio('Nenhum deslocamento, recurso ou ajuda humanitária registrado.')}</section>`;
-  // REDEC
-  const b=r.bol,ex=b?b.extra||{}:{};
-  h+=`<section class="card"><h2>📄 Situação da REDEC ${fonteDe(b||r.sit,'REDEC '+(MUN_REDEC[nm]||''))}</h2>${b||r.sit?`${b?`<div class="nums">${[['desalojados','Desalojados'],['desabrigados','Desabrigados'],['afetados','Afetados'],['obitos','Óbitos'],['feridos','Feridos'],['desaparecidos','Desaparecidos']].map(([k,t])=>`<div class="num"><b>${ex[k]===undefined||ex[k]===''?'—':fmt(ex[k])}</b><span>${t}</span></div>`).join('')}</div><div class="sub">${ex.se?'SE: <b>'+esc(ex.se)+'</b> · ':''}${ex.ajuda?'Ajuda humanitária: <b>'+esc(ex.ajuda)+'</b>':''}</div>`:''}${r.sit?`<div class="sub"><b>Situação ${esc(hm(r.sit._t))}:</b> ${esc(r.sit.texto)}</div>`:''}`:cardVazio('Aguardando a REDEC.')}</section>`;
+  // REDEC: boletim lançado aqui + Boletim de Campo
+  const b=r.bol,exb=b?b.extra||{}:{},usaBC=bc&&(!b||(bc.t&&bc.t>b._t));
+  const ex=usaBC?Object.assign({},bc.f,{se:bc.se,ajuda:bc.ajuda}):exb;
+  const fonteR=usaBC?`<span class="fonte">Boletim de Campo · ${esc(dmhm(bc.t))}</span>`:fonteDe(b||r.sit,'REDEC '+(MUN_REDEC[nm]||''));
+  h+=`<section class="card"><h2>📄 Situação da REDEC ${fonteR}</h2>${b||r.sit||bc?`${b||bc?`<div class="nums">${[['desalojados','Desalojados'],['desabrigados','Desabrigados'],['afetados','Afetados'],['obitos','Óbitos'],['feridos','Feridos'],['desaparecidos','Desaparecidos']].map(([k,t])=>`<div class="num"><b>${ex[k]===undefined||ex[k]===''?'—':fmt(ex[k])}</b><span>${t}</span></div>`).join('')}</div><div class="sub">${ex.se?'SE: <b>'+esc(ex.se)+'</b> · ':''}${ex.ajuda?'Ajuda humanitária: <b>'+esc(ex.ajuda)+'</b>':''}${exb.vias?' · Vias interditadas: <b>'+fmt(exb.vias)+'</b>':''}${exb.imoveis?' · Imóveis danificados: <b>'+fmt(exb.imoveis)+'</b>':''}</div>`:''}
+    ${bc&&bc.missao.situacao_atual?`<div class="sub"><b>Situação (Boletim de Campo):</b> ${esc(bc.missao.situacao_atual)}</div>`:''}
+    ${bc&&bc.ocs.length?`<ul class="lista">${bc.ocs.slice(0,6).map(o=>`<li>${esc(o.descricao)} <span class="q">${esc(o.tipo)}</span></li>`).join('')}${bc.ocs.length>6?`<li class="q">e mais ${bc.ocs.length-6}</li>`:''}</ul>`:''}
+    ${r.sit?`<div class="sub"><b>Situação ${esc(hm(r.sit._t))}:</b> ${esc(r.sit.texto)}</div>`:''}`:cardVazio('Aguardando a REDEC. Os boletins enviados pelo Boletim de Campo aparecem aqui sozinhos.')}</section>`;
+  // alerta e alarme (planilha da FSCDEC)
+  h+=`<section class="card"><h2>🚨 Alerta e alarme <span class="fonte">FSCDEC · CEMADEN-RJ</span></h2>${al.length?`<ul class="lista">${al.slice(0,8).map(a=>`<li><b>${esc(a.tipo)}</b> <span class="q">${esc(dmhm(a.t))}${a.regional?' · alerta regional':''}</span><br>${esc(a.sms||a.titulo)}${a.vig?`<div class="q">Vigência: ${esc(a.vig)}</div>`:''}</li>`).join('')}</ul>`:cardVazio('Nenhum SMS, sirene ou Cell Broadcast registrado para este município no período do evento.')}</section>`;
   // imprensa
   h+=`<section class="card"><h2>📰 Imprensa e redes sociais</h2>${r.imp.length?`<ul class="lista">${r.imp.slice().reverse().map(x=>{const u=(x.extra||{}).url||'';return`<li>${u?`<a href="${esc(/^https?:/i.test(u)?u:'https://'+u)}" target="_blank" rel="noopener">${esc(x.texto||u)}</a>`:esc(x.texto)}<div class="q">${esc((x.extra||{}).veiculo||'')} ${esc(dmhm(x._t))}</div></li>`}).join('')}</ul>`:cardVazio('Nenhuma matéria ou postagem registrada.')}</section>`;
   h+=`<section class="card l8"><h2>🕒 Linha do tempo · ${esc(nm)}</h2>${linhaTempo(r.l.slice().reverse(),false)}</section>`;
@@ -514,22 +796,77 @@ function fLancar(tipo){
   const evs=abertos();
   if(!evs.length){toast('Nenhum evento aberto. Abra um evento primeiro.');return fAbrir()}
   LT.ev=evs.find(e=>e.evento_id===LT.ev)?LT.ev:(evs.find(e=>e.evento_id===S.ev)?S.ev:evs[0].evento_id);
-  LT.tipo=tipo&&tipos.includes(tipo)?tipo:(tipos.includes(LT.tipo)?LT.tipo:tipos[0]);
+  LT.tipo=tipo==='colar'||(tipo&&tipos.includes(tipo))?tipo:(LT.tipo==='colar'||tipos.includes(LT.tipo)?LT.tipo:'colar');
   const msEv=munsDo(LT.ev).map(m=>m.municipio).filter(podeMun);
   const outros=TODOS.filter(m=>podeMun(m)&&!msEv.includes(m));
   if(!LT.mun||!podeMun(LT.mun))LT.mun=S.mun!=='geral'&&podeMun(S.mun)?S.mun:(msEv[0]||outros[0]);
-  folha(`${cab('✚ Lançar · '+esc(S.cfg.ente))}
+  const selMun=(id,v)=>`<select ${id}>${msEv.length?`<optgroup label="No evento">${msEv.map(m=>`<option ${m===v?'selected':''}>${esc(m)}</option>`).join('')}</optgroup>`:''}<optgroup label="Acrescentar ao evento">${outros.map(m=>`<option ${m===v?'selected':''}>${esc(m)}</option>`).join('')}</optgroup></select>`;
+  LT.selMun=selMun;
+  const topo=`${cab('✚ Lançar · '+esc(S.cfg.ente))}
     <div class="form">
-      <label>Evento<select id="lt-ev">${evs.map(e=>`<option value="${esc(e.evento_id)}" ${e.evento_id===LT.ev?'selected':''}>${esc(e.nome)}</option>`).join('')}</select></label>
-      <label>Município<select id="lt-mun">${msEv.length?`<optgroup label="No evento">${msEv.map(m=>`<option ${m===LT.mun?'selected':''}>${esc(m)}</option>`).join('')}</optgroup>`:''}<optgroup label="Acrescentar ao evento">${outros.map(m=>`<option ${m===LT.mun?'selected':''}>${esc(m)}</option>`).join('')}</optgroup></select></label>
+      <label${LT.tipo==='colar'?' class="f"':''}>Evento<select id="lt-ev">${evs.map(e=>`<option value="${esc(e.evento_id)}" ${e.evento_id===LT.ev?'selected':''}>${esc(e.nome)}</option>`).join('')}</select></label>
+      ${LT.tipo==='colar'?'':`<label>Município${selMun('id="lt-mun"',LT.mun)}</label>`}
     </div>
-    <div class="tipos">${tipos.map(t=>`<button class="chip" data-a="lt-tipo" data-t="${t}" aria-pressed="${t===LT.tipo}">${ROT[t]}</button>`).join('')}</div>
+    <div class="tipos"><button class="chip" data-a="lt-tipo" data-t="colar" aria-pressed="${LT.tipo==='colar'}">📋 Colar texto da IA</button>${tipos.map(t=>`<button class="chip" data-a="lt-tipo" data-t="${t}" aria-pressed="${t===LT.tipo}">${ROT[t]}</button>`).join('')}</div>`;
+  if(LT.tipo==='colar'){
+    folha(`${topo}
+      <p class="dica">Dite ou cole as informações na sua IA usando o <b>prompt do ${esc(S.cfg.ente)}</b>, copie a resposta e cole aqui. Os outros botões acima são só para preencher à mão, se precisar.</p>
+      <div class="acoes" style="margin:0 0 8px"><button class="bt" data-a="lt-prompt">🤖 Copiar o prompt do ${esc(S.cfg.ente)}</button></div>
+      <div class="form"><label class="f">Texto da IA<textarea id="lt-colar" style="min-height:160px" placeholder="Cole aqui a resposta da IA, com o bloco #DADOS">${esc(LT.bruto||'')}</textarea></label></div>
+      <div class="acoes"><span class="grow"></span><button class="bt pri" data-a="lt-ler-tudo">Ler e conferir →</button></div>
+      <div id="conf"></div>`);
+    if(LT.itens&&LT.itens.length)desenharConf();
+    return;
+  }
+  folha(`${topo}
     <form class="form" id="f-lanc">${formTipo(LT.tipo)}
       <label>Hora da informação<input type="datetime-local" name="hora" value="${inputLocal(new Date())}"></label>
       <div class="erro f" id="lt-erro"></div>
       <div class="acoes f"><span class="grow"></span><button class="bt ok" type="submit" style="min-width:180px">✓ Lançar</button></div>
     </form>
     <p class="dica">Sem sinal? O lançamento fica guardado neste aparelho e sobe sozinho quando a internet voltar.</p>`);
+}
+// conferência do texto colado: um cartão por lançamento, tudo editável
+const CAMPOS_CONF={
+  rio:[['extra.rio','Rio','text'],['valor','Nível (m)','num'],['extra.cota_alerta','Cota de alerta (m)','num'],['extra.cota_transb','Cota de transbordamento (m)','num']],
+  chuva:[['valor','Chuva na última hora (mm)','num'],['extra.acum24','Acumulado 24 h (mm)','num'],['extra.estacao','Estação','text']],
+  energia:[['valor','Unidades sem energia','num'],['texto','Observação','text']],
+  resposta:[['extra.categoria','Tipo','sel:'+CAT_RESP.join('|')],['extra.status','Situação','sel:'+ST_RESP.join('|')],['texto','O que foi','text'],['extra.quantidade','Quantidade','text']],
+  boletim:[['extra.desalojados','Desalojados','num'],['extra.desabrigados','Desabrigados','num'],['extra.afetados','Afetados','num'],['extra.obitos','Óbitos','num'],['extra.feridos','Feridos','num'],['extra.desaparecidos','Desaparecidos','num'],['extra.vias','Vias interditadas','num'],['extra.imoveis','Imóveis danificados','num'],['extra.se','SE','sel:|Não|Sim – SE Nível I|Sim – SE Nível II|Sim|Em avaliação'],['extra.ajuda','Ajuda humanitária','sel:|Não|Sim|Em avaliação']],
+  situacao:[['texto','Situação','text']],
+  imprensa:[['extra.url','Link','text'],['texto','Título','text'],['extra.veiculo','Fonte','text']],
+  nota:[['texto','Nota','text']]
+};
+const pegar=(o,c)=>c.split('.').reduce((x,k)=>x==null?x:x[k],o);
+const pôr=(o,c,v)=>{const p=c.split('.');let x=o;p.slice(0,-1).forEach(k=>{x=x[k]||(x[k]={})});x[p[p.length-1]]=v};
+function camposDe(it){if(it.tipo==='sisgeo')return TIPOS_SISGEO.map(t=>['extra.por_tipo.'+t,t,'num']);return CAMPOS_CONF[it.tipo]||[]}
+function desenharConf(){
+  const el=$('conf');if(!el)return;const tipos=TIPOS_DE[S.cfg.perfil]||[];
+  if(!LT.itens.length){el.innerHTML='<p class="erro">Não encontrei dados no texto. Confira se a IA usou o bloco #DADOS com o prompt do seu órgão.</p>';return}
+  el.innerHTML=`<h3 style="margin:12px 0 4px;font-size:15px">Conferir antes de lançar (${LT.itens.length})</h3><div class="conf">${LT.itens.map((it,i)=>{const ok=tipos.includes(it.tipo),incl=it.incluir!==false&&ok;
+    return`<div class="item${incl?'':' off'}"><h3>${ROT[it.tipo]||it.tipo}<label><input type="checkbox" data-ci="${i}" data-ck="incluir" ${incl?'checked':''} ${ok?'':'disabled'}> ${ok?'lançar':'seu órgão não lança este tipo'}</label></h3>
+      <div class="form"><label>Município${LT.selMun(`data-ci="${i}" data-ck="municipio"`,it.municipio)}</label><label>Hora<input type="datetime-local" data-ci="${i}" data-ck="hora" value="${esc(inputLocal(dt(it.hora)||new Date()))}"></label>
+      ${camposDe(it).map(([c,r,t])=>{const v=pegar(it,c);if(t.startsWith('sel:'))return`<label>${esc(r)}<select data-ci="${i}" data-ck="${c}">${t.slice(4).split('|').map(o=>`<option value="${esc(o)}" ${o===(v||'')?'selected':''}>${o?esc(o):'Não informado'}</option>`).join('')}</select></label>`;
+        return`<label${t==='text'&&/texto|url|rio/.test(c)?' class="f"':''}>${esc(r)}<input data-ci="${i}" data-ck="${c}" ${t==='num'?'inputmode="decimal"':''} value="${esc(v??'')}"></label>`}).join('')}</div>
+      ${!it.municipio?`<div class="erro">Município não reconhecido${it.munTxt?' ("'+esc(it.munTxt)+'")':''}: escolha na lista.</div>`:''}</div>`}).join('')}</div>
+    <div class="erro" id="conf-erro"></div>
+    <div class="acoes"><button class="bt" data-a="lt-limpar">Limpar</button><span class="grow"></span><button class="bt ok" data-a="lt-enviar-tudo" style="min-width:200px">✓ Lançar ${LT.itens.filter(it=>it.incluir!==false&&tipos.includes(it.tipo)).length} item(ns)</button></div>`;
+}
+function editarConf(e){const i=e.target.dataset.ci,c=e.target.dataset.ck;if(i===undefined||!LT.itens)return;const it=LT.itens[+i];
+  let v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(c==='incluir'){it.incluir=v;desenharConf();return}
+  if(c==='hora'){it.hora=isoLocal(new Date(v));return}
+  const num=camposDe(it).find(x=>x[0]===c);if(num&&num[2]==='num')v=v===''?'':numDec(v);
+  pôr(it,c,v);if(c==='municipio'&&e.type==='change')desenharConf();}
+function enviarConf(){
+  const tipos=TIPOS_DE[S.cfg.perfil]||[],ev=$('lt-ev').value,sel=LT.itens.filter(it=>it.incluir!==false&&tipos.includes(it.tipo));
+  if(!sel.length){$('conf-erro').textContent='Nada marcado para lançar.';return}
+  const sem=sel.find(it=>!it.municipio);if(sem){$('conf-erro').textContent='Escolha o município de todos os itens.';return}
+  const fora=sel.find(it=>!podeMun(it.municipio));if(fora){$('conf-erro').textContent=fora.municipio+' não é da sua REDEC.';return}
+  sel.forEach(it=>{if(it.tipo==='sisgeo'){const pt=it.extra.por_tipo||{};Object.keys(pt).forEach(k=>{if(pt[k]===''||pt[k]===undefined)delete pt[k]});it.valor=Object.entries(pt).filter(([k])=>!/^Vias|^Imóveis/.test(k)).reduce((s,[,v])=>s+(+v||0),0)}
+    if(it.tipo==='rio'&&it.extra.rio)S.mem[it.municipio+'|rio']={rio:it.extra.rio,cota_alerta:it.extra.cota_alerta,cota_transb:it.extra.cota_transb,estacao:it.extra.estacao||''};
+    S.fila.push({lanc_id:uid(),evento_id:ev,municipio:it.municipio,tipo:it.tipo,hora:it.hora,valor:it.valor??'',unidade:it.unidade||'',texto:it.texto||'',extra:it.extra||{},autor:S.cfg.autor})});
+  S.ev=ev;S.mun=sel[0].municipio;LT.itens=[];LT.bruto='';salvar();fecha();toast(sel.length+' lançamento(s) '+(navigator.onLine?'enviado(s)':'na fila'));desenhar();enviarFila();
 }
 function memRio(){return S.mem[LT.mun+'|rio']||{}}
 function formTipo(t){
@@ -599,6 +936,7 @@ async function lancar(form){
   fLancar(tipo);desenhar();enviarFila();
 }
 
+async function copiar(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(__){}a.remove();toast(ok?msg:'Não consegui copiar. Selecione e copie à mão.')}}
 /* ---------- relatório para PDF ---------- */
 function relatorio(){
   const ev=eventoAtual();if(!ev)return;
@@ -606,7 +944,7 @@ function relatorio(){
   let h=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img src="logo-defesacivil.png" width="44" height="45" alt=""><div><h1>${esc(ev.nome)}</h1><div>Painel de Situação · SEDEC-RJ · ${esc(ev.cobrade||'')}</div></div></div>
     <p><b>Período:</b> ${esc(dmhm(dt(ev.inicio)))} a ${ev.status==='Concluído'?esc(dmhm(dt(ev.fim))):'em andamento ('+esc(dmhm(new Date()))+')'} · <b>Municípios:</b> ${ms.map(m=>esc(m.municipio)).join(', ')} · <b>População:</b> ${fmt(ms.reduce((s,m)=>s+(POP[m.municipio]||0),0))}<br><b>Órgãos:</b> ${parts.map(p=>esc(p.ente)+(p.status==='Encerrado'?' (encerrou '+esc(dmhm(dt(p.atualizado_em)))+')':'')).join(', ')||'—'}</p>`;
   ms.forEach(m=>{const r=resumoMun(L,m.municipio),ex=r.bol?r.bol.extra||{}:{};
-    h+=`<h2>${esc(m.municipio)} · REDEC ${esc(MUN_REDEC[m.municipio]||'')} · ${fmt(POP[m.municipio])} hab.</h2><div class="duas">`;
+    const ic=dadosMun(ev,m.municipio,L).icr;h+=`<h2>${esc(m.municipio)} · REDEC ${esc(MUN_REDEC[m.municipio]||'')} · ${fmt(POP[m.municipio])} hab. · ${ic.grau?'Grau '+ic.grau:'sem enquadramento'} (Matriz ICR)</h2><div class="bloco">${CRIT.map((c,k)=>ic.lv[k]?`C${k+1} ${esc(c)}: grau ${ic.lv[k]} (${esc(ic.why[k])})`:'').filter(Boolean).join(' · ')||'Nenhum critério atingido.'}</div><div class="duas">`;
     Object.entries(r.rios).forEach(([n,s])=>{const u=s[s.length-1],e=u.extra||{};h+=`<div class="bloco"><b>${esc(n)}</b> · último nível ${fmt(u.valor)} m (${esc(dmhm(u._t))})${grafico(s,{w:440,h:150,unid:' m',refs:[{v:e.cota_alerta,rot:'alerta',cor:'#b7791f'},{v:e.cota_transb,rot:'transbordamento',cor:'#c0392b'}]})}</div>`});
     if(r.chuva.length)h+=`<div class="bloco"><b>Chuva (mm/h)</b>${grafico(r.chuva,{w:440,h:150,barra:true,unid:' mm'})}</div>`;
     if(r.energia.length)h+=`<div class="bloco"><b>Unidades sem energia</b>${grafico(r.energia,{w:440,h:150,cor:'#b7791f'})}</div>`;
@@ -634,7 +972,11 @@ document.addEventListener('click',async e=>{
   else if(a==='encerrados')fEncerrados();
   else if(a==='ver-ev'){extraEv=b.dataset.id;S.ev=b.dataset.id;S.mun='geral';fecha();await buscar()}
   else if(a==='relatorio')relatorio();
-  else if(a==='lt-tipo'){LT.mun=$('lt-mun').value;LT.ev=$('lt-ev').value;fLancar(b.dataset.t)}
+  else if(a==='lt-tipo'){if($('lt-mun'))LT.mun=$('lt-mun').value;if($('lt-colar'))LT.bruto=$('lt-colar').value;LT.ev=$('lt-ev').value;fLancar(b.dataset.t)}
+  else if(a==='lt-prompt')copiar((PROMPTS[S.cfg.perfil]||PROMPTS.CESTAD)+LINK_PROMPT,'Prompt copiado. Cole na sua IA como primeira mensagem.');
+  else if(a==='lt-ler-tudo'){LT.bruto=$('lt-colar').value;LT.itens=lerColado(LT.bruto).map(it=>Object.assign({incluir:(TIPOS_DE[S.cfg.perfil]||[]).includes(it.tipo)},it));desenharConf();const c=$('conf');if(c)c.scrollIntoView({behavior:'smooth'})}
+  else if(a==='lt-limpar'){LT.itens=[];LT.bruto='';fLancar('colar')}
+  else if(a==='lt-enviar-tudo')enviarConf();
   else if(a==='lt-ler'){const o=lerBoletimTexto($('lt-bruto').value),f=$('f-lanc');let n=0;Object.entries(o).forEach(([k,v])=>{if(f[k]){f[k].value=v;n++}});toast(n?n+' campo(s) preenchido(s). Confira.':'Não achei números no texto.')}
   else if(a==='sair'){Object.assign(S.cfg,{token:'',perfil:'',redec:'',ente:''});salvar();fecha();desenhar();toast('Saiu')}
   else if(a==='excluir'){if(!armar(b,'?'))return;acao('excluir_lancamento',{lanc_id:b.dataset.id},'Lançamento excluído')}
@@ -651,15 +993,16 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   else if(f.id==='f-abrir')abrir(f);
   else if(f.id==='f-lanc')lancar(f);
 });
-document.addEventListener('change',e=>{const id=e.target.id;
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.ci!==undefined)editarConf(e)});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ci!==undefined){editarConf(e);return}const id=e.target.id;
   if(id==='f-de'||id==='f-ate'){S.f[id==='f-de'?'de':'ate']=e.target.value;S.f.per='custom';salvar();desenhar();buscar();return}
   if(id==='f-redec'){S.f.redec=e.target.value;if(S.f.mun&&S.f.redec&&MUN_REDEC[S.f.mun]!=S.f.redec)S.f.mun='';salvar();desenhar();return}
   if(id==='f-mun'){S.f.mun=e.target.value;salvar();desenhar();return}
-  if(e.target.id==='lt-ev'){LT.ev=e.target.value;LT.mun='';fLancar(LT.tipo)}else if(e.target.id==='lt-mun'){LT.mun=e.target.value;if(LT.tipo==='rio'||LT.tipo==='chuva')fLancar(LT.tipo)}});
+  if(e.target.id==='lt-ev'){if($('lt-colar'))LT.bruto=$('lt-colar').value;LT.ev=e.target.value;LT.mun='';fLancar(LT.tipo)}else if(e.target.id==='lt-mun'){LT.mun=e.target.value;if(LT.tipo==='rio'||LT.tipo==='chuva')fLancar(LT.tipo)}});
 $('b-acesso').onclick=fAcesso;
 $('b-lancar').onclick=()=>fLancar();
 if(new URLSearchParams(location.hash.slice(1)).get('cod')){const c=new URLSearchParams(location.hash.slice(1)).get('cod');history.replaceState(null,'',location.pathname+location.search);fAcesso();setTimeout(()=>{const i=document.querySelector('#f-acesso [name=token]');if(i)i.value=c},50)}
-desenhar();buscar();enviarFila();
+desenhar();buscar();buscarBC();enviarFila();
 }
 </script>
 </body>

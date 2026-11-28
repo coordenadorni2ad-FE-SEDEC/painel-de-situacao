@@ -31,6 +31,10 @@ const TIPOS = {
 };
 const NOMES_ENTE = { CEMADEN: 'CEMADEN-RJ', CGREE: 'CGREE', CESTAD: 'CESTAD', ADMIN: 'NI²AD' };
 
+// Alertas e alarmes: planilha da FSCDEC (a conta dona deste script precisa ter acesso de leitura)
+const ALERTAS_ID = '1SN6hpLNlyKrSYUSu0gUlzF8OaIUeuDMA4i0Gq3bpeGY';
+const ALERTAS_ABA = 'ALERTAS-MENSAGENS';
+
 // município;redec;nome da REDEC;população (IBGE, Censo 2022)
 const LISTA_MUNICIPIOS = `Rio de Janeiro;1;Capital;6211423
 Belford Roxo;2;Baixada Fluminense;483087
@@ -195,9 +199,37 @@ function doGet(e) {
     eventos: eventos.map(limpa_),
     evento_municipios: ler_('EVENTO_MUNICIPIOS').filter(doAlvo).map(limpa_),
     participacoes: ler_('PARTICIPACOES').filter(doAlvo).map(limpa_),
-    lancamentos: lanc.map(limpa_)
+    lancamentos: lanc.map(limpa_),
+    alertas: alertas_(q.de)
   });
 }
+
+// lê a aba de alertas da FSCDEC (DATA, MENSAGEM) a partir de um dia antes do período pedido
+function alertas_(de) {
+  try {
+    const cache = CacheService.getScriptCache(), chave = 'al_' + (de || 'tudo');
+    const c = cache.get(chave); if (c) return JSON.parse(c);
+    const sh = SpreadsheetApp.openById(ALERTAS_ID).getSheetByName(ALERTAS_ABA);
+    if (!sh) return [];
+    const v = sh.getRange(2, 1, Math.max(0, sh.getLastRow() - 1), 2).getValues();
+    const limite = de ? new Date(new Date(de + 'T00:00:00-03:00').getTime() - 86400000) : null;
+    const out = [];
+    v.forEach(r => {
+      let d = r[0];
+      if (!(d instanceof Date)) { const m = String(d).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(\d{1,2})?:?(\d{2})?/); d = m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)) : null; }
+      if (!d || isNaN(d) || !r[1]) return;
+      if (limite && d < limite) return;
+      out.push({ data: d.toISOString(), mensagem: String(r[1]).slice(0, 3000) });
+    });
+    try { cache.put(chave, JSON.stringify(out), 120); } catch (_) {}
+    return out;
+  } catch (err) {
+    return [{ erro: String(err.message || err) }];
+  }
+}
+
+// rode uma vez pelo editor para autorizar a leitura da planilha de alertas
+function testarAlertas() { Logger.log(alertas_('').length + ' alertas lidos'); }
 
 /* ---------------- escrita ---------------- */
 function doPost(e) {
